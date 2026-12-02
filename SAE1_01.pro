@@ -5,11 +5,13 @@ CONFIG -= qt
 
 SOURCES += \
         affichage.cpp \
+        jeu.cpp \
         labyrinthe.cpp \
         main.cpp
 
 HEADERS += \
     affichage.h \
     constantes.h \
+    jeu.h \
     labyrinthe.h \
     type.h
