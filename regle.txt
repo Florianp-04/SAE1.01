@@ -1,0 +1,42 @@
+Bienvenue dans les règles du jeu !!
+Ici vous trouverez toutes les informations du jeu.
+
+<-- SOMMAIRE -->
+1 - SOMMAIRE
+2 - RÈGLES GÉNÉRALES
+3 - MODE ALÉATOIRE
+4 - MODE CAMPAGNE
+5 - MODE CHARGEMENT DE FICHIER
+6 - MODE 2 JOUEURS
+
+Page 1/6
+
+<-- RÈGLES GÉNÉRALES -->
+Vous entrerez toujours dans une carte entourée de - en haut et en bas et de | à gauche et à droite.
+Vous jouez le signe de X.
+Vous pouvez vous deplacer avec z, q, s, d (touches d'origines), 
+sauf si vous avez modifié vos touches dans les paramètres.
+Le drapeau est O.
+La X doit aller sur O pour gagner.
+Des # (mur) sont présents, ils ne peuvent pas être traversés.
+
+Page 2/6
+
+<-- MODE ALÉATOIRE -->
+Dans le mode aléatoire, vous choisissez la dimension de la carte.
+Vous jouez X, et vous devez simplement aller sur le drapeau O, 
+en trouver le chemin à travers les mur #.
+
+Page 3/6
+
+<-- MODE CAMPAGNE -->
+
+Page 4/6
+
+<-- MODE CHARGEMENT DE FICHIER -->
+
+Page 5/6
+
+<-- MODE 2 JOUEURS -->
+
+Page 6/6

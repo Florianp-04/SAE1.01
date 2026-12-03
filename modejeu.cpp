@@ -57,6 +57,57 @@ unsigned short modeAlea () {
         }
     }
 
-
     return nbCoup;
+}
+
+unsigned short modeCamp() {
+    while (true) {
+        unsigned short choice;
+
+        clearScreen();
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kBleu);
+        std::cout << "Mode Campagne" << std::endl;
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kReset);
+        std::cout << "Choisissez votre niveau" << std::endl;
+        std::cout << "1 -> Niveau 1" << std::endl;
+        std::cout << "2 -> Niveau 2" << std::endl;
+        std::cout << "3 -> Niveau 3" << std::endl;
+        std::cout << "4 -> Niveau 4" << std::endl;
+        std::cout << "5 -> Niveau 5" << std::endl;
+        std::cout << "6 -> Niveau 6" << std::endl;
+        std::cout << "7 -> Niveau 7" << std::endl;
+        std::cout << "8 -> Niveau 8" << std::endl;
+        std::cout << "9 -> Niveau 9" << std::endl;
+        couleur(kRouge);
+        std::cout << "0 -> Retour" << std::endl;
+        couleur(kReset);
+
+        choice = getchc() - 48;
+        if (choice == 1) {
+
+        }else if (choice == 2) {
+
+        }else if (choice == 3) {
+
+        }else if (choice == 4) {
+
+        }else if (choice == 5) {
+
+        }else if (choice == 6) {
+
+        }else if (choice == 7) {
+
+        }else if (choice == 8) {
+
+        }else if (choice == 9) {
+
+        }else if (choice == 0) {
+            break;
+        }
+    }
+    return 0;
 }

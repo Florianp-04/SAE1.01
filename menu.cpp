@@ -36,20 +36,23 @@ void menuJouer() {
         std::cout << "Veuillez entrer le chiffre associé pour faire votre choix" << std::endl;
         std::cout << "1 -> Mode aléatoire" << std::endl;
         std::cout << "2 -> Mode campagne" << std::endl;
-        std::cout << "3 -> Mode 2 joueurs" << std::endl;
+        std::cout << "3 -> Mode chargement de fichier" << std::endl;
+        std::cout << "4 -> Mode 2 joueurs" << std::endl;
         couleur(kRouge);
-        std::cout << "4 -> Retour" << std::endl;
+        std::cout << "5 -> Retour" << std::endl;
         couleur(kReset);
 
         choice = getchc() - 48;
 
         if (choice == 1) {
             modeAlea();
-        }else if (choice == 2) {
-
+        }else if (choice == 2){
+            modeCamp();
         }else if (choice == 3) {
 
         }else if (choice == 4) {
+
+        }else if (choice == 5) {
             break;
         }
     }
