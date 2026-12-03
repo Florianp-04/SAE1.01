@@ -6,6 +6,7 @@
 
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes);
 bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonnes);
+bool initJeuFichier (const std::string & nomFichier, matrice2D & mat, position & posJoueur, position & posDrapeau);
 
 
 #endif // LABYRINTHE_H
