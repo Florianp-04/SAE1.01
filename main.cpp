@@ -98,14 +98,24 @@ ushort ppal () {
     ushort nbCoup;
     char move;
 
-    cout << "Nombre du ligne : ";
-    cin >> lSize;
-    cout << "Nombre de colonne : ";
-    cin >> cSize;
+    cout << "prédéfinie - 1" << endl << "aléatoire - 2" << endl;
+    cin >> choix;
+    if (choix == 1) {
+        clearScreen();
+        possible = initJeuFichier ("niveau1.yaml", matriceJeu, joueur, drapeau);
+        if (possible) afficheMatrice2D(matriceJeu);
+        else return 0;
+    }
 
-    initMat (matriceJeu, lSize, cSize, joueur, drapeau);
-    clearScreen();
-    afficheMatrice2D(matriceJeu);
+    else {
+        cout << "Nombre du ligne : ";
+        cin >> lSize;
+        cout << "Nombre de colonne : ";
+        cin >> cSize;
+        initMat (matriceJeu, lSize, cSize, joueur, drapeau);
+        clearScreen();
+        afficheMatrice2D(matriceJeu);
+    }
 
     while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
         bougeJeton(matriceJeu, move, joueur, nbCoup);
