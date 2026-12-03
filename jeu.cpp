@@ -19,8 +19,8 @@ char getch() {
     return buf;
 }
 
-void bougeJeton (matrice2D & mat, char deplacement, position & pos, ushort & nbCoup) {
-    deplacement = getch();
+void bougeJeton (matrice2D & mat, char deplacement, position & pos, unsigned short & nbCoup) {
+    //deplacement = getch();
     if (deplacement == kHaut && pos.ordonnee > 0 && mat[pos.ordonnee-1][pos.abscisse] != kMur) {
         pos.ordonnee--;
         mat[pos.ordonnee+1][pos.abscisse] = kVide;

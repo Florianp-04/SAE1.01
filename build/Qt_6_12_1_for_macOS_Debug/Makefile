@@ -16,7 +16,7 @@ CC            = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefau
 CXX           = /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang++
 DEFINES       = -DQT_QML_DEBUG
 CFLAGS        = -pipe -g $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -mmacosx-version-min=14.4 -Wall -Wextra $(DEFINES)
-CXXFLAGS      = -pipe -stdlib=libc++ -g -std=gnu++17 $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -mmacosx-version-min=14.4 -Wall -Wextra $(DEFINES)
+CXXFLAGS      = -pipe -stdlib=libc++ -Wall -Wextra -pedantic -g -std=gnu++17 $(EXPORT_ARCH_ARGS) -isysroot /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk -mmacosx-version-min=14.4 -Wall -Wextra $(DEFINES)
 INCPATH       = -I../../../SAE1_01 -I. -I/Users/florian/Qt/6.12.1/macos/mkspecs/macx-clang
 QMAKE         = /Users/florian/Qt/6.12.1/macos/bin/qmake
 DEL_FILE      = rm -f
@@ -55,11 +55,15 @@ OBJECTS_DIR   = ./
 SOURCES       = ../../affichage.cpp \
 		../../jeu.cpp \
 		../../labyrinthe.cpp \
-		../../main.cpp 
+		../../main.cpp \
+		../../menu.cpp \
+		../../modejeu.cpp 
 OBJECTS       = affichage.o \
 		jeu.o \
 		labyrinthe.o \
-		main.o
+		main.o \
+		menu.o \
+		modejeu.o
 DIST          = /Users/florian/Qt/6.12.1/macos/mkspecs/features/spec_pre.prf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/device_config.prf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/common/unix.conf \
@@ -295,6 +299,7 @@ DIST          = /Users/florian/Qt/6.12.1/macos/mkspecs/features/spec_pre.prf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/qt_config.prf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/macx-clang/qmake.conf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/spec_post.prf \
+		../../.qmake.stash \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/exclusive_builds.prf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/mac/sdk.prf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/toolchain.prf \
@@ -320,10 +325,14 @@ DIST          = /Users/florian/Qt/6.12.1/macos/mkspecs/features/spec_pre.prf \
 		constantes.h \
 		jeu.h \
 		labyrinthe.h \
+		menu.h \
+		modejeu.h \
 		type.h ../../affichage.cpp \
 		../../jeu.cpp \
 		../../labyrinthe.cpp \
-		../../main.cpp
+		../../main.cpp \
+		../../menu.cpp \
+		../../modejeu.cpp
 QMAKE_TARGET  = SAE1_01
 DESTDIR       = 
 TARGET        = SAE1_01
@@ -332,7 +341,7 @@ TARGET        = SAE1_01
 EXPORT_QMAKE_MAC_SDK = macosx
 EXPORT_QMAKE_MAC_SDK_VERSION = 27.0
 EXPORT_QMAKE_XCODE_DEVELOPER_PATH = /Applications/Xcode.app/Contents/Developer
-EXPORT__QMAKE_STASH_ = 
+EXPORT__QMAKE_STASH_ = /Users/florian/Library/Mobile Documents/com~apple~CloudDocs/IUT/R1.01/SAE1_01/build/Qt_6_12_1_for_macOS_Debug/.qmake.stash
 EXPORT_VALID_ARCHS = x86_64 arm64
 EXPORT_DEFAULT_ARCHS = arm64
 EXPORT_ARCHS = $(filter $(EXPORT_VALID_ARCHS), $(if $(ARCHS), $(ARCHS), $(if $(EXPORT_DEFAULT_ARCHS), $(EXPORT_DEFAULT_ARCHS), $(EXPORT_VALID_ARCHS))))
@@ -582,6 +591,7 @@ Makefile: ../../SAE1_01.pro /Users/florian/Qt/6.12.1/macos/mkspecs/macx-clang/qm
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/qt_config.prf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/macx-clang/qmake.conf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/spec_post.prf \
+		.qmake.stash \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/exclusive_builds.prf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/mac/sdk.prf \
 		/Users/florian/Qt/6.12.1/macos/mkspecs/features/toolchain.prf \
@@ -840,6 +850,7 @@ Makefile: ../../SAE1_01.pro /Users/florian/Qt/6.12.1/macos/mkspecs/macx-clang/qm
 /Users/florian/Qt/6.12.1/macos/mkspecs/features/qt_config.prf:
 /Users/florian/Qt/6.12.1/macos/mkspecs/macx-clang/qmake.conf:
 /Users/florian/Qt/6.12.1/macos/mkspecs/features/spec_post.prf:
+.qmake.stash:
 /Users/florian/Qt/6.12.1/macos/mkspecs/features/exclusive_builds.prf:
 /Users/florian/Qt/6.12.1/macos/mkspecs/features/mac/sdk.prf:
 /Users/florian/Qt/6.12.1/macos/mkspecs/features/toolchain.prf:
@@ -885,6 +896,7 @@ clean: compiler_clean
 
 distclean: clean 
 	-$(DEL_FILE) $(TARGET) 
+	-$(DEL_FILE) .qmake.stash
 	-$(DEL_FILE) Makefile
 
 
@@ -929,8 +941,25 @@ labyrinthe.o: ../../labyrinthe.cpp ../../labyrinthe.h \
 main.o: ../../main.cpp ../../constantes.h \
 		../../labyrinthe.h \
 		../../type.h \
-		../../affichage.h
+		../../affichage.h \
+		../../jeu.h \
+		../../menu.h \
+		../../modejeu.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o main.o ../../main.cpp
+
+menu.o: ../../menu.cpp ../../menu.h \
+		../../jeu.h \
+		../../type.h \
+		../../constantes.h \
+		../../affichage.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o menu.o ../../menu.cpp
+
+modejeu.o: ../../modejeu.cpp ../../modejeu.h \
+		../../type.h \
+		../../jeu.h \
+		../../constantes.h \
+		../../affichage.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o modejeu.o ../../modejeu.cpp
 
 ####### Install
 
