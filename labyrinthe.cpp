@@ -1,13 +1,83 @@
+#include <iostream>
 #include <labyrinthe.h>
 #include <constantes.h>
 #include <vector>
 #include <stack>
 #include <random>
 #include <algorithm>
+#include <fstream>
+#include <string>
+
+using namespace std;
 
 bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonnes) {
     return (ordonnee > 0 && ordonnee < static_cast<int>(nbLignes) - 1 &&
             abscisse > 0 && abscisse < static_cast<int>(nbColonnes) - 1);
+}
+
+bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJoueur, position & posDrapeau) {
+    ifstream ifs;
+    ifs.open(nomFichier);
+    if (!ifs.is_open()) {
+        return false;
+    }
+
+    string ligne, clef;
+    char nbligne, nbColumn;
+
+    getline(ifs, ligne);
+    nbligne = stoi(ligne.substr(ligne.find(':')+1));
+
+    getline(ifs, ligne);
+    nbColumn = stoi (ligne.substr(ligne.find(':')+1));
+
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "joueur") {
+        getline(ifs, ligne);
+        posJoueur.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+        getline(ifs, ligne);
+        posJoueur.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+    }
+
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "drapeau") {
+        getline(ifs, ligne);
+        posDrapeau.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+        getline(ifs, ligne);
+        posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+    }
+
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    mat.resize(nbligne);
+    if (clef == "grille") {
+        for (int i=0; i< nbligne; ++i) {
+            getline(ifs, ligne);
+            ligne = ligne.substr(2);
+            int j = 0;
+            while (j < ligne.size()){
+                if (ligne[j]=='#') ligne[j] = kMur;
+                if (ligne[j]==' ') ligne[j] = kVide;
+                mat[i].push_back(ligne[j]);
+                ++j;
+            }
+        }
+
+    }
+    mat[posJoueur.ordonnee][posJoueur.abscisse] = kSymboleJoueur1;
+    mat[posDrapeau.ordonnee][posDrapeau.abscisse] = kSymboleArrivee;
+    ifs.close();
+
+
+    if (posJoueur.ordonnee < 0 || posJoueur.ordonnee > mat.size()-1 || posJoueur.abscisse < 0 || posJoueur.abscisse > mat[0].size()-1) return false;
+    else if (mat[posJoueur.ordonnee][posJoueur.abscisse]==kMur) return false;
+    else if (posDrapeau.ordonnee < 0 || posDrapeau.ordonnee > mat.size()-1 || posDrapeau.abscisse < 0 || posDrapeau.abscisse > mat[0].size()-1) return false;
+    else if (nbligne < 5 || nbColumn < 5 || nbligne % 2 == 0 || nbColumn % 2 == 0) return false;
+    else return true;
 }
 
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes) {
