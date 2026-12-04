@@ -1,0 +1,9 @@
+<-- MODE ALÉATOIRE -->
+Dans le mode aléatoire, vous choisissez la dimension de la carte.
+Vous jouez X, et vous devez simplement aller sur le drapeau O, 
+en trouver le chemin à travers les mur #.
+
+Naviguez avec les chiffres
+Quittez avec 7
+
+Page 3/6

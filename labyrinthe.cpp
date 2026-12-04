@@ -1,4 +1,3 @@
-#include <iostream>
 #include <labyrinthe.h>
 #include <constantes.h>
 #include <vector>
@@ -55,10 +54,10 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
     clef = ligne.substr(0, ligne.find(':'));
     mat.resize(nbligne);
     if (clef == "grille") {
-        for (int i=0; i< nbligne; ++i) {
+        for (unsigned i=0; i < nbligne; ++i) {
             getline(ifs, ligne);
             ligne = ligne.substr(2);
-            int j = 0;
+            unsigned j = 0;
             while (j < ligne.size()){
                 if (ligne[j]=='#') ligne[j] = kMur;
                 if (ligne[j]==' ') ligne[j] = kVide;
@@ -66,8 +65,8 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
                 ++j;
             }
         }
-
     }
+
     mat[posJoueur.ordonnee][posJoueur.abscisse] = kSymboleJoueur1;
     mat[posDrapeau.ordonnee][posDrapeau.abscisse] = kSymboleArrivee;
     ifs.close();

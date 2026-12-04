@@ -10,7 +10,8 @@ SOURCES += \
         labyrinthe.cpp \
         main.cpp \
         menu.cpp \
-        modejeu.cpp
+        modejeu.cpp \
+        regle.cpp
 
 HEADERS += \
     affichage.h \
@@ -19,4 +20,5 @@ HEADERS += \
     labyrinthe.h \
     menu.h \
     modejeu.h \
+    regle.h \
     type.h

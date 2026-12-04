@@ -5,6 +5,7 @@
 #include <unistd.h>
 #include <affichage.h>
 #include <modejeu.h>
+#include <regle.h>
 
 char getchc() {
     unsigned buf = 0;
@@ -49,12 +50,44 @@ void menuJouer() {
         }else if (choice == 2){
             modeCamp();
         }else if (choice == 3) {
-
+            modeFichierCharge("../../modeChargementFichier/map.yaml");
         }else if (choice == 4) {
 
         }else if (choice == 5) {
             break;
         }
+    }
+}
+
+void menuRegle() {
+    unsigned once (0);
+    while (true) {
+        unsigned short choice;
+
+        if (once == 0) {
+            page("../../regle/reglep1.txt");
+            once = 1;
+        }
+
+
+        choice = getchc() - 48;
+
+        if ( choice == 1) {
+            page("../../regle/reglep1.txt");
+        }else if ( choice == 2) {
+            page("../../regle/reglep2.txt");
+        }else if ( choice == 3) {
+            page("../../regle/reglep3.txt");
+        }else if ( choice == 4) {
+            page("../../regle/reglep4.txt");
+        }else if ( choice == 5) {
+            page("../../regle/reglep5.txt");
+        }else if ( choice == 6) {
+            page("../../regle/reglep6.txt");
+        }else if ( choice == 7) {
+            break;
+        }
+
     }
 }
 
@@ -82,6 +115,8 @@ void menu() {
 
         if ( choice == 1) {
             menuJouer();
+        }else if (choice == 2) {
+            menuRegle();
         }else if ( choice == 4) {
             break;
         }

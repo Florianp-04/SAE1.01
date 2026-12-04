@@ -4,6 +4,7 @@
 #include <jeu.h>
 #include <affichage.h>
 #include <menu.h>
+#include <labyrinthe.h>
 
 unsigned short modeAlea () {
     matrice2D matriceJeu;
@@ -11,7 +12,7 @@ unsigned short modeAlea () {
     position drapeau;
     unsigned lSize;
     unsigned cSize;
-    unsigned short nbCoup;
+    unsigned short nbCoup (0);
     char move;
     unsigned short end;
 
@@ -33,7 +34,8 @@ unsigned short modeAlea () {
     afficheMatrice2D(matriceJeu);
 
     while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
-        move = getch();
+        move = std::tolower(getch());
+        if (move == 'b') break;
         bougeJeton(matriceJeu, move, joueur, nbCoup);
     }
 
@@ -58,6 +60,55 @@ unsigned short modeAlea () {
     }
 
     return nbCoup;
+}
+
+unsigned short modeFichierCharge (const std::string nomFichier) {
+    matrice2D matriceJeu;
+    position joueur;
+    position drapeau;
+    char move;
+    unsigned short end;
+    bool jeu;
+
+    clearScreen();
+
+    jeu = initJeuFichier(nomFichier, matriceJeu, joueur, drapeau);
+    clearScreen();
+    if (jeu) {
+        unsigned short nbCoup (0);
+        afficheMatrice2D(matriceJeu);
+        while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
+            move = std::tolower(getch());
+            bougeJeton(matriceJeu, move, joueur, nbCoup);
+        }
+
+        while (true) {
+            clearScreen();
+            couleur(kMagenta);
+            std::cout << "---------------------------" << std::endl;
+            couleur(kBleu);
+            std::cout << "Résultat de votre partie" << std::endl;
+            couleur(kMagenta);
+            std::cout << "---------------------------" << std::endl;
+            couleur(kReset);
+            //std::cout << "Taille de la carte -> " << lSize << " sur " << cSize << std::endl;
+            std::cout << "Nombre de coup -> " << nbCoup << std::endl;
+            std::cout << "Temps écoulé -> " << std::endl;
+            std::cout << "---------------------------" << std::endl;
+            std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
+            end = getch();
+            if (isdigit(end)) {
+                break;
+            }
+        }
+        return nbCoup;
+    }else {
+        modeAlea();
+    }
+
+
+
+    return 0;
 }
 
 unsigned short modeCamp() {
@@ -88,11 +139,11 @@ unsigned short modeCamp() {
 
         choice = getchc() - 48;
         if (choice == 1) {
-
+            modeFichierCharge("../../modeChargementFichier/map.yaml");
         }else if (choice == 2) {
-
+            modeFichierCharge("../../modeChargementFichier/map.yaml");
         }else if (choice == 3) {
-
+            modeFichierCharge("../../modeChargementFichier/map.yaml");
         }else if (choice == 4) {
 
         }else if (choice == 5) {

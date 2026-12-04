@@ -1,0 +1,15 @@
+Bienvenue dans les règles du jeu !!
+Ici vous trouverez toutes les informations du jeu.
+
+<-- SOMMAIRE -->
+1 - SOMMAIRE
+2 - RÈGLES GÉNÉRALES
+3 - MODE ALÉATOIRE
+4 - MODE CAMPAGNE
+5 - MODE CHARGEMENT DE FICHIER
+6 - MODE 2 JOUEURS
+
+Naviguez avec les chiffres
+Quittez avec 7
+
+Page 1/6

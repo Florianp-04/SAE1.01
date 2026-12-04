@@ -1,7 +1,10 @@
+#include <string>
+
 #ifndef MODEJEU_H
 #define MODEJEU_H
 
 unsigned short modeAlea();
 unsigned short modeCamp();
+unsigned short modeFichierCharge (const std::string nomFichier);
 
 #endif // MODEJEU_H

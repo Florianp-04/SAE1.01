@@ -1,0 +1,13 @@
+<-- RÈGLES GÉNÉRALES -->
+Vous entrerez toujours dans une carte entourée de - en haut et en bas et de | à gauche et à droite.
+Vous jouez le signe de X.
+Vous pouvez vous déplacer avec z, q, s, d (touches d'origines), 
+sauf si vous avez modifié vos touches dans les paramètres.
+Le drapeau est O.
+Le X doit aller sur O pour gagner.
+Des # (mur) sont présents, ils ne peuvent pas être traversés.
+
+Naviguez avec les chiffres
+Quittez avec 7
+
+Page 2/6

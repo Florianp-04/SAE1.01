@@ -2,6 +2,7 @@
 #define MENU_H
 
 void menuJouer();
+void menuRegle();
 char getchc();
 void menu();
 
