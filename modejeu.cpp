@@ -1,0 +1,113 @@
+#include <iostream>
+#include <modejeu.h>
+#include <type.h>
+#include <jeu.h>
+#include <affichage.h>
+#include <menu.h>
+
+unsigned short modeAlea () {
+    matrice2D matriceJeu;
+    position joueur;
+    position drapeau;
+    unsigned lSize;
+    unsigned cSize;
+    unsigned short nbCoup;
+    char move;
+    unsigned short end;
+
+    clearScreen();
+    couleur(kMagenta);
+    std::cout << "---------------------------" << std::endl;
+    couleur(kBleu);
+    std::cout << "Dimensionnement de votre carte" << std::endl;
+    couleur(kMagenta);
+    std::cout << "---------------------------" << std::endl;
+    couleur(kReset);
+    std::cout << "Nombre du ligne : ";
+    std::cin >> lSize;
+    std::cout << "Nombre de colonne : ";
+    std::cin >> cSize;
+
+    initMat (matriceJeu, lSize, cSize, joueur, drapeau);
+    clearScreen();
+    afficheMatrice2D(matriceJeu);
+
+    while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
+        move = getch();
+        bougeJeton(matriceJeu, move, joueur, nbCoup);
+    }
+
+    while (true) {
+        clearScreen();
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kBleu);
+        std::cout << "Résultat de votre partie" << std::endl;
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kReset);
+        std::cout << "Taille de la carte -> " << lSize << " sur " << cSize << std::endl;
+        std::cout << "Nombre de coup -> " << nbCoup << std::endl;
+        std::cout << "Temps écoulé -> " << std::endl;
+        std::cout << "---------------------------" << std::endl;
+        std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
+        end = getch();
+        if (isdigit(end)) {
+            break;
+        }
+    }
+
+    return nbCoup;
+}
+
+unsigned short modeCamp() {
+    while (true) {
+        unsigned short choice;
+
+        clearScreen();
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kBleu);
+        std::cout << "Mode Campagne" << std::endl;
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kReset);
+        std::cout << "Choisissez votre niveau" << std::endl;
+        std::cout << "1 -> Niveau 1" << std::endl;
+        std::cout << "2 -> Niveau 2" << std::endl;
+        std::cout << "3 -> Niveau 3" << std::endl;
+        std::cout << "4 -> Niveau 4" << std::endl;
+        std::cout << "5 -> Niveau 5" << std::endl;
+        std::cout << "6 -> Niveau 6" << std::endl;
+        std::cout << "7 -> Niveau 7" << std::endl;
+        std::cout << "8 -> Niveau 8" << std::endl;
+        std::cout << "9 -> Niveau 9" << std::endl;
+        couleur(kRouge);
+        std::cout << "0 -> Retour" << std::endl;
+        couleur(kReset);
+
+        choice = getchc() - 48;
+        if (choice == 1) {
+
+        }else if (choice == 2) {
+
+        }else if (choice == 3) {
+
+        }else if (choice == 4) {
+
+        }else if (choice == 5) {
+
+        }else if (choice == 6) {
+
+        }else if (choice == 7) {
+
+        }else if (choice == 8) {
+
+        }else if (choice == 9) {
+
+        }else if (choice == 0) {
+            break;
+        }
+    }
+    return 0;
+}

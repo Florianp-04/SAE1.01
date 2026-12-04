@@ -1,13 +1,12 @@
-#include <iostream>
+//#include <iostream>
 #include <cctype>
-#include <vector>
-#include <termios.h>
-#include <unistd.h>
 
 // Fichiers segmentés
-#include <constantes.h>
+/*#include <constantes.h>
 #include <labyrinthe.h>
 #include <affichage.h>
+#include <jeu.h>*/
+#include <menu.h>
 
 using namespace std;
 
@@ -125,6 +124,7 @@ ushort ppal () {
 }
 
 int main () {
-    ppal();
+    //ppal();
+    menu();
     return 0;
 }

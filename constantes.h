@@ -3,6 +3,8 @@
 
 #endif // CONSTANTES_H
 
+#pragma once
+
 // Couleur
 const unsigned kReset   (0);
 const unsigned kNoir    (30);
