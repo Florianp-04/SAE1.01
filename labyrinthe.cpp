@@ -79,6 +79,82 @@ bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJ
     else return true;
 }
 
+bool initJeuFichier2Joueurs (const string & nomFichier, matrice2D & mat, position & posJoueur1, position & posJoueur2, position & posDrapeau) {
+    ifstream ifs;
+    ifs.open(nomFichier);
+    if (!ifs.is_open()) {
+        return false;
+    }
+
+    string ligne, clef;
+    char nbligne, nbColumn;
+
+    getline(ifs, ligne);
+    nbligne = stoi(ligne.substr(ligne.find(':')+1));
+
+    getline(ifs, ligne);
+    nbColumn = stoi (ligne.substr(ligne.find(':')+1));
+
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "joueur1") {
+        getline(ifs, ligne);
+        posJoueur1.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+        getline(ifs, ligne);
+        posJoueur1.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+    }
+
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "joueur2") {
+        getline(ifs, ligne);
+        posJoueur2.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+        getline(ifs, ligne);
+        posJoueur2.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+    }
+
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "drapeau") {
+        getline(ifs, ligne);
+        posDrapeau.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+        getline(ifs, ligne);
+        posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+    }
+
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    mat.resize(nbligne);
+    if (clef == "grille") {
+        for (unsigned i=0; i < nbligne; ++i) {
+            getline(ifs, ligne);
+            ligne = ligne.substr(2);
+            unsigned j = 0;
+            while (j < ligne.size()){
+                if (ligne[j]=='#') ligne[j] = kMur;
+                if (ligne[j]==' ') ligne[j] = kVide;
+                mat[i].push_back(ligne[j]);
+                ++j;
+            }
+        }
+    }
+
+    mat[posJoueur1.ordonnee][posJoueur1.abscisse] = kSymboleJoueur1;
+    mat[posJoueur2.ordonnee][posJoueur2.abscisse] = kSymboleJoueur2;
+    mat[posDrapeau.ordonnee][posDrapeau.abscisse] = kSymboleArrivee;
+    ifs.close();
+
+
+    if (posJoueur1.ordonnee < 0 || posJoueur1.ordonnee > mat.size()-1 || posJoueur1.abscisse < 0 || posJoueur1.abscisse > mat[0].size()-1) return false;
+    else if (mat[posJoueur1.ordonnee][posJoueur1.abscisse]==kMur) return false;
+    else if (posDrapeau.ordonnee < 0 || posDrapeau.ordonnee > mat.size()-1 || posDrapeau.abscisse < 0 || posDrapeau.abscisse > mat[0].size()-1) return false;
+    else if (nbligne < 5 || nbColumn < 5 || nbligne % 2 == 0 || nbColumn % 2 == 0) return false;
+    else return true;
+}
+
 void genererLabyrinthe(matrice2D& labyrinthe, unsigned nbLignes, unsigned nbColonnes) {
     // 1. Initialiser toute la grille avec des murs
     labyrinthe.assign(nbLignes, ligne(nbColonnes, kMur));

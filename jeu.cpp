@@ -49,6 +49,67 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, unsigned sho
     afficheMatrice2D(mat);
 }
 
+void bougeJeton2Joueurs (matrice2D & mat, char deplacement, position & posP1, position & posP2, unsigned short & nbCoup) {
+    //deplacement = getch();
+    if (deplacement == kHaut && posP1.ordonnee > 0 && mat[posP1.ordonnee-1][posP1.abscisse] != kMur) {
+        posP1.ordonnee--;
+        mat[posP1.ordonnee+1][posP1.abscisse] = kVide;
+        mat[posP1.ordonnee][posP1.abscisse] = kSymboleJoueur1;
+        nbCoup++;
+
+    }else if (deplacement == kBas && posP1.ordonnee < mat.size()-1 && mat[posP1.ordonnee+1][posP1.abscisse] != kMur) {
+        posP1.ordonnee++;
+        mat[posP1.ordonnee-1][posP1.abscisse] = kVide;
+        mat[posP1.ordonnee][posP1.abscisse] = kSymboleJoueur1;
+        nbCoup++;
+
+    }else if (deplacement == kGauche && posP1.abscisse > 0 && mat[posP1.ordonnee][posP1.abscisse-1] != kMur) {
+        posP1.abscisse--;
+        mat[posP1.ordonnee][posP1.abscisse+1] = kVide;
+        mat[posP1.ordonnee][posP1.abscisse] = kSymboleJoueur1;
+        nbCoup++;
+
+    }else if (deplacement == kDroite && posP1.abscisse < mat[0].size()-1 && mat[posP1.ordonnee][posP1.abscisse+1] != kMur) {
+        posP1.abscisse++;
+        mat[posP1.ordonnee][posP1.abscisse-1] = kVide;
+        mat[posP1.ordonnee][posP1.abscisse] = kSymboleJoueur1;
+        nbCoup++;
+    }else if (deplacement == kHautP2
+               && posP2.ordonnee > 0
+               && mat[posP2.ordonnee-1][posP2.abscisse] != kMur
+               && mat[posP2.ordonnee-1][posP2.abscisse] != kSymboleArrivee) {
+        posP2.ordonnee--;
+        mat[posP2.ordonnee+1][posP2.abscisse] = kVide;
+        mat[posP2.ordonnee][posP2.abscisse] = kSymboleJoueur2;
+
+    }else if (deplacement == kBasP2
+               && posP2.ordonnee < mat.size()-1
+               && mat[posP2.ordonnee+1][posP2.abscisse] != kMur
+               && mat[posP2.ordonnee+1][posP2.abscisse] != kSymboleArrivee) {
+        posP2.ordonnee++;
+        mat[posP2.ordonnee-1][posP2.abscisse] = kVide;
+        mat[posP2.ordonnee][posP2.abscisse] = kSymboleJoueur2;
+
+    }else if (deplacement == kGaucheP2
+               && posP2.abscisse > 0
+               && mat[posP2.ordonnee][posP2.abscisse-1] != kMur
+               && mat[posP2.ordonnee][posP2.abscisse-1] != kSymboleArrivee) {
+        posP2.abscisse--;
+        mat[posP2.ordonnee][posP2.abscisse+1] = kVide;
+        mat[posP2.ordonnee][posP2.abscisse] = kSymboleJoueur2;
+
+    }else if (deplacement == kDroiteP2
+               && posP2.abscisse < mat[0].size()-1
+               && mat[posP2.ordonnee][posP2.abscisse+1] != kMur
+               && mat[posP2.ordonnee][posP2.abscisse+1] != kSymboleArrivee) {
+        posP2.abscisse++;
+        mat[posP2.ordonnee][posP2.abscisse-1] = kVide;
+        mat[posP2.ordonnee][posP2.abscisse] = kSymboleJoueur2;
+    }
+    clearScreen();
+    afficheMatrice2D(mat);
+}
+
 void initMat (matrice2D & mat, unsigned nbligne, unsigned nbColumn,
              position & positionJoueur, position & posDrapeau) {
     if (nbligne < 5) nbligne = 5;

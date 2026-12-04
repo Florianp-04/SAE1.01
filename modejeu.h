@@ -6,5 +6,6 @@
 unsigned short modeAlea();
 unsigned short modeCamp();
 unsigned short modeFichierCharge (const std::string nomFichier);
+unsigned short mode2Joueurs (const std::string nomFichier);
 
 #endif // MODEJEU_H

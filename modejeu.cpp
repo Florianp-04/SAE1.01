@@ -162,3 +162,62 @@ unsigned short modeCamp() {
     }
     return 0;
 }
+
+unsigned short mode2Joueurs (const std::string nomFichier) {
+    matrice2D matriceJeu;
+    position joueur1;
+    position joueur2;
+    position drapeau;
+    char move;
+    unsigned short end;
+    bool jeu;
+
+    clearScreen();
+
+    jeu = initJeuFichier2Joueurs(nomFichier, matriceJeu, joueur1, joueur2, drapeau);
+    clearScreen();
+    if (jeu) {
+        unsigned short nbCoup (0);
+        afficheMatrice2D(matriceJeu);
+        /*while (joueur1.abscisse != drapeau.abscisse || joueur1.ordonnee != drapeau.ordonnee) {
+
+        }*/
+        while (true) {
+
+            move = std::tolower(getch());
+            bougeJeton2Joueurs(matriceJeu, move, joueur1, joueur2, nbCoup);
+            if (joueur1.abscisse == drapeau.abscisse && joueur1.ordonnee == drapeau.ordonnee) {
+                break;
+            }else if (joueur1.ordonnee == joueur2.ordonnee && joueur1.abscisse == joueur2.abscisse) {
+                break;
+            }
+        }
+
+        while (true) {
+            clearScreen();
+            couleur(kMagenta);
+            std::cout << "---------------------------" << std::endl;
+            couleur(kBleu);
+            std::cout << "Résultat de votre partie" << std::endl;
+            couleur(kMagenta);
+            std::cout << "---------------------------" << std::endl;
+            couleur(kReset);
+            //std::cout << "Taille de la carte -> " << lSize << " sur " << cSize << std::endl;
+            std::cout << "Nombre de coup -> " << nbCoup << std::endl;
+            std::cout << "Temps écoulé -> " << std::endl;
+            std::cout << "---------------------------" << std::endl;
+            std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
+            end = getch();
+            if (isdigit(end)) {
+                break;
+            }
+        }
+        return nbCoup;
+    }else {
+        modeAlea();
+    }
+
+
+
+    return 0;
+}

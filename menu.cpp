@@ -52,7 +52,7 @@ void menuJouer() {
         }else if (choice == 3) {
             modeFichierCharge("../../modeChargementFichier/map.yaml");
         }else if (choice == 4) {
-
+            mode2Joueurs("../../mode2JoueursMap/map.yaml");
         }else if (choice == 5) {
             break;
         }

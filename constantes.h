@@ -20,8 +20,13 @@ const char kHaut ('z');
 const char kBas ('s');
 const char kGauche ('q');
 const char kDroite ('d');
+const char kHautP2 ('i');
+const char kBasP2 ('k');
+const char kGaucheP2 ('j');
+const char kDroiteP2 ('l');
 
 const char kSymboleJoueur1 = 'X';
+const char kSymboleJoueur2 = 'G';
 const char kSymboleArrivee = 'O';
 const char kVide           = ' ';
 const char kMur            = '#';
