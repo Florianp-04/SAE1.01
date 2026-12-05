@@ -110,7 +110,8 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
 }
 
 unsigned short chargementFichierCamp (const std::string nomFichier,
-                                     position & portail,
+                                     position & portailDep,
+                                     position & portailArr,
                                      position & cle,
                                      position & garde,
                                      position & ceinture) {
@@ -123,14 +124,14 @@ unsigned short chargementFichierCamp (const std::string nomFichier,
 
     clearScreen();
 
-    jeu = initJeuFichierCamp(nomFichier, matriceJeu, joueur, drapeau, portail, cle, garde, ceinture);
+    jeu = initJeuFichierCamp(nomFichier, matriceJeu, joueur, drapeau, portailDep, portailArr, cle, garde, ceinture);
     clearScreen();
     if (jeu) {
         unsigned short nbCoup (0);
         afficheMatrice2D(matriceJeu);
         while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
             move = std::tolower(getch());
-            bougeJeton(matriceJeu, move, joueur, nbCoup);
+            bougeJetonPortail(matriceJeu, move, joueur, portailDep, portailArr, nbCoup);
         }
 
         while (true) {
@@ -189,21 +190,21 @@ unsigned short modeCamp() {
         if (choice == 1) {
             niveau1();
         }else if (choice == 2) {
-            //chargementFichierCamp("../../modeChargementFichier/map.yaml");
+            niveau2();
         }else if (choice == 3) {
-            //chargementFichierCamp("../../modeChargementFichier/map.yaml");
+            niveau3();
         }else if (choice == 4) {
-
+            niveau4();
         }else if (choice == 5) {
-
+            niveau5();
         }else if (choice == 6) {
-
+            niveau6();
         }else if (choice == 7) {
-
+            niveau7();
         }else if (choice == 8) {
-
+            niveau8();
         }else if (choice == 9) {
-
+            niveau9();
         }else if (choice == 0) {
             break;
         }

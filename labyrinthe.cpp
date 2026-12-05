@@ -83,7 +83,8 @@ bool initJeuFichierCamp (const string & nomFichier,
                         matrice2D & mat,
                         position & posJoueur,
                         position & posDrapeau,
-                        position & posPortail,
+                        position & posPortailDep,
+                        position & posPortailArr,
                         position & posCle,
                         position & posGarde,
                         position & posCeinture) {
@@ -122,15 +123,27 @@ bool initJeuFichierCamp (const string & nomFichier,
         posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':')+1));
     }
 
-    if (posPortail.abscisse != 0 && posPortail.ordonnee != 0) {
+    if (posPortailDep.abscisse != 0 && posPortailDep.ordonnee != 0) {
         getline(ifs, ligne);
         clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "portail") {
+        if (clef == "portaildep") {
             getline(ifs, ligne);
-            posPortail.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+            posPortailDep.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
             getline(ifs, ligne);
-            posPortail.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+            posPortailDep.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+        }
+    }
+
+    if (posPortailArr.abscisse != 0 && posPortailArr.ordonnee != 0) {
+        getline(ifs, ligne);
+        clef = ligne.substr(0, ligne.find(':'));
+        if (clef == "portailarr") {
+            getline(ifs, ligne);
+            posPortailArr.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+            getline(ifs, ligne);
+            posPortailArr.abscisse = stoi(ligne.substr(ligne.find(':')+1));
         }
     }
 
@@ -189,8 +202,10 @@ bool initJeuFichierCamp (const string & nomFichier,
 
     mat[posJoueur.ordonnee][posJoueur.abscisse] = kSymboleJoueur1;
     mat[posDrapeau.ordonnee][posDrapeau.abscisse] = kSymboleArrivee;
-    if (posPortail.abscisse != 0 && posPortail.ordonnee != 0)
-        mat[posPortail.ordonnee][posPortail.abscisse] = kPortail;
+    if (posPortailDep.abscisse != 0 && posPortailDep.ordonnee != 0)
+        mat[posPortailDep.ordonnee][posPortailDep.abscisse] = kPortail;
+    if (posPortailArr.abscisse != 0 && posPortailArr.ordonnee != 0)
+        mat[posPortailArr.ordonnee][posPortailArr.abscisse] = kPortail;
     if (posCle.abscisse != 0 && posCle.ordonnee != 0)
         mat[posCle.ordonnee][posCle.abscisse] = kCle;
     if (posGarde.abscisse != 0 && posGarde.ordonnee != 0)

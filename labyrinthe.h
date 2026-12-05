@@ -11,10 +11,11 @@ bool initJeuFichierCamp (const std::string & nomFichier,
                         matrice2D & mat,
                         position & posJoueur,
                         position & posDrapeau,
-                        position & posPortail = *new position{0, 0},
-                        position & posCle = *new position{0, 0},
-                        position & posGarde = *new position{0, 0},
-                        position & posCeinture = *new position{0, 0});
+                        position & posPortailDep,
+                        position & posPortailArr,
+                        position & posCle,
+                        position & posGarde,
+                        position & posCeinture);
 bool initJeuFichier2Joueurs (const std::string & nomFichier, matrice2D & mat, position & posJoueur1, position & posJoueur2, position & posDrapeau);
 
 #endif // LABYRINTHE_H
