@@ -11,6 +11,7 @@ SOURCES += \
         main.cpp \
         menu.cpp \
         modejeu.cpp \
+        niveau.cpp \
         regle.cpp
 
 HEADERS += \
@@ -20,5 +21,6 @@ HEADERS += \
     labyrinthe.h \
     menu.h \
     modejeu.h \
+    niveau.h \
     regle.h \
     type.h

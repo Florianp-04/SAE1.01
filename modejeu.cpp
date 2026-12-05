@@ -5,6 +5,7 @@
 #include <affichage.h>
 #include <menu.h>
 #include <labyrinthe.h>
+#include <niveau.h>
 
 unsigned short modeAlea () {
     matrice2D matriceJeu;
@@ -105,9 +106,56 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
     }else {
         modeAlea();
     }
+    return 0;
+}
 
+unsigned short chargementFichierCamp (const std::string nomFichier,
+                                     position & portail,
+                                     position & cle,
+                                     position & garde,
+                                     position & ceinture) {
+    matrice2D matriceJeu;
+    position joueur;
+    position drapeau;
+    char move;
+    unsigned short end;
+    bool jeu;
 
+    clearScreen();
 
+    jeu = initJeuFichierCamp(nomFichier, matriceJeu, joueur, drapeau, portail, cle, garde, ceinture);
+    clearScreen();
+    if (jeu) {
+        unsigned short nbCoup (0);
+        afficheMatrice2D(matriceJeu);
+        while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
+            move = std::tolower(getch());
+            bougeJeton(matriceJeu, move, joueur, nbCoup);
+        }
+
+        while (true) {
+            clearScreen();
+            couleur(kMagenta);
+            std::cout << "---------------------------" << std::endl;
+            couleur(kBleu);
+            std::cout << "Résultat de votre partie" << std::endl;
+            couleur(kMagenta);
+            std::cout << "---------------------------" << std::endl;
+            couleur(kReset);
+            //std::cout << "Taille de la carte -> " << lSize << " sur " << cSize << std::endl;
+            std::cout << "Nombre de coup -> " << nbCoup << std::endl;
+            std::cout << "Temps écoulé -> " << std::endl;
+            std::cout << "---------------------------" << std::endl;
+            std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
+            end = getch();
+            if (isdigit(end)) {
+                break;
+            }
+        }
+        return nbCoup;
+    }else {
+        modeAlea();
+    }
     return 0;
 }
 
@@ -139,11 +187,11 @@ unsigned short modeCamp() {
 
         choice = getchc() - 48;
         if (choice == 1) {
-            modeFichierCharge("../../modeChargementFichier/map.yaml");
+            niveau1();
         }else if (choice == 2) {
-            modeFichierCharge("../../modeChargementFichier/map.yaml");
+            //chargementFichierCamp("../../modeChargementFichier/map.yaml");
         }else if (choice == 3) {
-            modeFichierCharge("../../modeChargementFichier/map.yaml");
+            //chargementFichierCamp("../../modeChargementFichier/map.yaml");
         }else if (choice == 4) {
 
         }else if (choice == 5) {
