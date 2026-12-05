@@ -1,0 +1,22 @@
+nbLignes: 7
+nbColonnes: 15
+joueur:
+  ordonnee: 3
+  abscisse: 6
+drapeau:
+  ordonnee: 1
+  abscisse: 13
+portaildep:
+  ordonnee: 4
+  abscisse: 7
+portailarr:
+  ordonnee: 3
+  abscisse: 13
+grille:
+  ###############
+  #           # #
+  # #  ###### # #
+  # # #  #    # #
+  # # # # # # ###
+  #     #   ##  #
+  ###############

@@ -30,3 +30,9 @@ const char kSymboleJoueur2 = 'G';
 const char kSymboleArrivee = 'O';
 const char kVide           = ' ';
 const char kMur            = '#';
+
+// Objets
+const char kPortail = 'P';
+const char kCle = 'C';
+const char kGarde = 'G';
+const char kCeinture = 'F';
