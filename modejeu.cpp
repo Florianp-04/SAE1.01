@@ -1,11 +1,11 @@
 #include <iostream>
-#include <modejeu.h>
-#include <type.h>
-#include <jeu.h>
-#include <affichage.h>
-#include <menu.h>
-#include <labyrinthe.h>
-#include <niveau.h>
+#include "modejeu.h"
+#include "type.h"
+#include "jeu.h"
+#include "affichage.h"
+#include "menu.h"
+#include "labyrinthe.h"
+#include "niveau.h"
 
 unsigned short modeAlea () {
     matrice2D matriceJeu;
@@ -109,22 +109,24 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
     return 0;
 }
 
-unsigned short chargementFichierCamp (const std::string nomFichier,
-                                     position & portailDep,
-                                     position & portailArr,
-                                     position & cle,
-                                     position & garde,
-                                     position & ceinture) {
+unsigned short chargementFichierCamp (const std::string nomFichier) {
     matrice2D matriceJeu;
     position joueur;
     position drapeau;
+    position portailDep;
+    position portailArr;
+    position cle;
+    position garde;
+    position ceinture;
     char move;
     unsigned short end;
     bool jeu;
 
     clearScreen();
 
-    jeu = initJeuFichierCamp(nomFichier, matriceJeu, joueur, drapeau, portailDep, portailArr, cle, garde, ceinture);
+    jeu = initJeuFichierCamp(nomFichier, matriceJeu, joueur,
+                             drapeau, portailDep,
+                             portailArr, cle, garde, ceinture);
     clearScreen();
     if (jeu) {
         unsigned short nbCoup (0);

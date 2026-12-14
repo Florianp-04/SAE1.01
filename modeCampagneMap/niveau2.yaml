@@ -2,15 +2,30 @@ nbLignes: 7
 nbColonnes: 11
 joueur:
   ordonnee: 3
-  abscisse: 6
+  abscisse: 7
 drapeau:
   ordonnee: 1
   abscisse: 9
+portaildep:
+  ordonnee: 0
+  abscisse: 0
+portailarr:
+  ordonnee: 0
+  abscisse: 0
+cle:
+  ordonnee: 0
+  abscisse: 0
+garde:
+  ordonnee: 0
+  abscisse: 0
+ceinture:
+  ordonnee: 0
+  abscisse: 0
 grille:
   ###########
-  #      ## #
-  # ####  # #
-  # #  #  # #
-  # #  #### #
-  #         #
+  #       # #
+  # ##### # #
+  # #   # # #
+  # # # ### #
+  #   #     #
   ###########

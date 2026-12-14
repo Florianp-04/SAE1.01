@@ -1,6 +1,6 @@
 #include <iostream>
-#include <constantes.h>
-#include <affichage.h>
+#include "constantes.h"
+#include "affichage.h"
 
 void clearScreen () {
     std::cout << "\033[H\033[2J";

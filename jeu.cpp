@@ -1,8 +1,8 @@
-#include <jeu.h>
-#include <affichage.h>
+#include "jeu.h"
+#include "affichage.h"
 #include <termios.h>
 #include <unistd.h>
-#include <labyrinthe.h>
+#include "labyrinthe.h"
 
 char getch() {
     char buf = 0;

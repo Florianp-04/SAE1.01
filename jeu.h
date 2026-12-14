@@ -1,5 +1,5 @@
-#include <type.h>
-#include <constantes.h>
+#include "type.h"
+#include "constantes.h"
 
 #ifndef JEU_H
 #define JEU_H

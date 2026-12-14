@@ -1,9 +1,9 @@
-#include <regle.h>
+#include "regle.h"
 #include <string>
 #include <fstream>
 #include <iostream>
 #include <stdio.h>
-#include <affichage.h>
+#include "affichage.h"
 
 void page(const std::string nomFichier) {
 

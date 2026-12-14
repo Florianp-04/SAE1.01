@@ -1,5 +1,5 @@
-#include <labyrinthe.h>
-#include <constantes.h>
+#include "labyrinthe.h"
+#include "constantes.h"
 #include <vector>
 #include <stack>
 #include <random>
@@ -97,6 +97,7 @@ bool initJeuFichierCamp (const string & nomFichier,
     string ligne, clef;
     char nbligne, nbColumn;
 
+
     getline(ifs, ligne);
     nbligne = stoi(ligne.substr(ligne.find(':')+1));
 
@@ -123,65 +124,60 @@ bool initJeuFichierCamp (const string & nomFichier,
         posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':')+1));
     }
 
-    if (posPortailDep.abscisse != 0 && posPortailDep.ordonnee != 0) {
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "portaildep") {
         getline(ifs, ligne);
-        clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "portaildep") {
-            getline(ifs, ligne);
-            posPortailDep.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+        posPortailDep.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
-            getline(ifs, ligne);
-            posPortailDep.abscisse = stoi(ligne.substr(ligne.find(':')+1));
-        }
+        getline(ifs, ligne);
+        posPortailDep.abscisse = stoi(ligne.substr(ligne.find(':')+1));
     }
 
-    if (posPortailArr.abscisse != 0 && posPortailArr.ordonnee != 0) {
-        getline(ifs, ligne);
-        clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "portailarr") {
-            getline(ifs, ligne);
-            posPortailArr.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
-            getline(ifs, ligne);
-            posPortailArr.abscisse = stoi(ligne.substr(ligne.find(':')+1));
-        }
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "portailarr") {
+        getline(ifs, ligne);
+        posPortailArr.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+        getline(ifs, ligne);
+        posPortailArr.abscisse = stoi(ligne.substr(ligne.find(':')+1));
     }
 
-    if (posCle.abscisse != 0 && posCle.ordonnee != 0) {
-        getline(ifs, ligne);
-        clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "cle") {
-            getline(ifs, ligne);
-            posCle.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
-            getline(ifs, ligne);
-            posCle.abscisse = stoi(ligne.substr(ligne.find(':')+1));
-        }
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "cle") {
+        getline(ifs, ligne);
+        posCle.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+        getline(ifs, ligne);
+        posCle.abscisse = stoi(ligne.substr(ligne.find(':')+1));
     }
 
-    if (posGarde.abscisse != 0 && posGarde.ordonnee != 0) {
-        getline(ifs, ligne);
-        clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "garde") {
-            getline(ifs, ligne);
-            posGarde.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
-            getline(ifs, ligne);
-            posGarde.abscisse = stoi(ligne.substr(ligne.find(':')+1));
-        }
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "garde") {
+        getline(ifs, ligne);
+        posGarde.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+        getline(ifs, ligne);
+        posGarde.abscisse = stoi(ligne.substr(ligne.find(':')+1));
     }
 
-    if (posCeinture.abscisse != 0 && posCeinture.ordonnee != 0) {
-        getline(ifs, ligne);
-        clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "ceinture") {
-            getline(ifs, ligne);
-            posCeinture.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
-            getline(ifs, ligne);
-            posCeinture.abscisse = stoi(ligne.substr(ligne.find(':')+1));
-        }
+    getline(ifs, ligne);
+    clef = ligne.substr(0, ligne.find(':'));
+    if (clef == "ceinture") {
+        getline(ifs, ligne);
+        posCeinture.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+        getline(ifs, ligne);
+        posCeinture.abscisse = stoi(ligne.substr(ligne.find(':')+1));
     }
+
 
     getline(ifs, ligne);
     clef = ligne.substr(0, ligne.find(':'));

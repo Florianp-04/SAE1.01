@@ -1,4 +1,4 @@
-#include <type.h>
+#include "type.h"
 
 #ifndef AFFICHAGE_H
 #define AFFICHAGE_H

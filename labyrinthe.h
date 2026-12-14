@@ -1,4 +1,4 @@
-#include <type.h>
+#include "type.h"
 
 #ifndef LABYRINTHE_H
 #define LABYRINTHE_H
@@ -11,11 +11,11 @@ bool initJeuFichierCamp (const std::string & nomFichier,
                         matrice2D & mat,
                         position & posJoueur,
                         position & posDrapeau,
-                        position & posPortailDep,
-                        position & posPortailArr,
-                        position & posCle,
-                        position & posGarde,
-                        position & posCeinture);
+                        position posPortailDep,
+                        position posPortailArr,
+                        position posCle,
+                        position posGarde,
+                        position posCeinture);
 bool initJeuFichier2Joueurs (const std::string & nomFichier, matrice2D & mat, position & posJoueur1, position & posJoueur2, position & posDrapeau);
 
 #endif // LABYRINTHE_H

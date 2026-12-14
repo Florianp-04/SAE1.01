@@ -1,12 +1,7 @@
 //#include <iostream>
 #include <cctype>
 
-// Fichiers segmentés
-/*#include <constantes.h>
-#include <labyrinthe.h>
-#include <affichage.h>
-#include <jeu.h>*/
-#include <menu.h>
+#include "menu.h"
 
 using namespace std;
 

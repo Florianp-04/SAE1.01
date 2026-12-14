@@ -36,3 +36,4 @@ const char kPortail = 'P';
 const char kCle = 'C';
 const char kGarde = 'G';
 const char kCeinture = 'F';
+const char kPortailFerme = 'p';

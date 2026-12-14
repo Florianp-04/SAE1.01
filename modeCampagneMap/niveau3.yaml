@@ -12,11 +12,20 @@ portaildep:
 portailarr:
   ordonnee: 3
   abscisse: 13
+cle:
+  ordonnee: 0
+  abscisse: 0
+garde:
+  ordonnee: 0
+  abscisse: 0
+ceinture:
+  ordonnee: 0
+  abscisse: 0
 grille:
   ###############
-  #           # #
-  # #  ###### # #
-  # # #  #    # #
+  # ##        # #
+  #    ###### # #
+  # ###  #    # #
   # # # # # # ###
   #     #   ##  #
   ###############

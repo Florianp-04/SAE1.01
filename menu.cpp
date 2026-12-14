@@ -1,11 +1,11 @@
 #include <iostream>
-#include <menu.h>
-#include <jeu.h>
+#include "menu.h"
+#include "jeu.h"
 #include <termios.h>
 #include <unistd.h>
-#include <affichage.h>
-#include <modejeu.h>
-#include <regle.h>
+#include "affichage.h"
+#include "modejeu.h"
+#include "regle.h"
 
 char getchc() {
     unsigned buf = 0;
