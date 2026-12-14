@@ -199,3 +199,58 @@ void initMat (matrice2D & mat, unsigned nbligne, unsigned nbColumn,
         }
     }
 }
+
+void deplacementMob (matrice2D & mat,
+                    char deplacement,
+                    std::vector <position> & posGardes)
+{
+    unsigned deplacementMob = 0;
+    posGardes[0].ordonnee = 3;
+    posGardes[0].abscisse = 2;
+    unsigned direction;
+
+    while (deplacementMob<2) {
+    direction = randint(0,3);
+            if (direction == 0)
+            {
+                if (mat[posGardes[0].ordonnee - 1][posGardes[0].abscisse] != kMur
+                    && mat[posGardes[0].ordonnee - 1][posGardes[0].abscisse] != kPortail
+                    && mat[posGardes[0].ordonnee - 1][posGardes[0].abscisse] != kSymboleArrivee)
+                {
+                    deplacementMob+=1;
+                    posGardes[0].ordonnee -= 1;
+                }
+            }
+            else if (direction==1)
+            {
+                if (mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] != kMur
+                    && mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] != kPortail
+                    && mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] != kSymboleArrivee)
+                {
+                    deplacementMob+=1;
+                    posGardes[0].ordonnee += 1;
+                }
+            }
+            else if (direction==2)
+            {
+                if (mat[posGardes[0].ordonnee - 1][posGardes[0].abscisse] != kMur
+                    && mat[posGardes[0].ordonnee - 1][posGardes[0].abscisse] != kPortail
+                    && mat[posGardes[0].ordonnee- 1][posGardes[0].abscisse] != kSymboleArrivee)
+                {
+                    deplacementMob+=1;
+                    posGardes[0].abscisse -= 1;
+                }
+            }
+            else if (direction==3)
+            {
+                if (mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] != kMur
+                    && mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] != kPortail
+                    && mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] != kSymboleArrivee)
+                {
+                    deplacementMob+=1;
+                    posGardes[0].abscisse += 1;
+                }
+            }
+    }
+
+}
