@@ -74,7 +74,8 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
     position joueur, drapeau, posCle, posCeinture;
     std::vector <position> posPortailDep, posPortailArr, posGarde;
 
-
+    int direction = 0 ;
+    int fin = 0;
     char move;
     unsigned short end;
     bool jeu;
@@ -87,31 +88,59 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
         unsigned short nbCoup (0);
         afficheMatrice2D(matriceJeu);
         while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
+            for (int i =0; i < posGarde.size();++i){
+                if (joueur.abscisse==posGarde[i].abscisse && joueur.ordonnee==posGarde[i].ordonnee) fin = 1;
+            }
+            if (fin == 1) break;
             move = std::tolower(getch());
             bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup);
+            deplacementMob(matriceJeu,posGarde,direction);
         }
-
-        while (true) {
-            clearScreen();
-            couleur(kMagenta);
-            std::cout << "---------------------------" << std::endl;
-            couleur(kBleu);
-            std::cout << "Résultat de votre partie" << std::endl;
-            couleur(kMagenta);
-            std::cout << "---------------------------" << std::endl;
-            couleur(kReset);
-            //std::cout << "Taille de la carte -> " << lSize << " sur " << cSize << std::endl;
-            std::cout << "Nombre de coup -> " << nbCoup << std::endl;
-            std::cout << "Temps écoulé -> " << std::endl;
-            std::cout << "---------------------------" << std::endl;
-            std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
-            end = getch();
-            if (isdigit(end)) {
-                break;
+        if (fin == 0) {
+            while (true) {
+                clearScreen();
+                couleur(kMagenta);
+                std::cout << "---------------------------" << std::endl;
+                couleur(kBleu);
+                std::cout << "Résultat de votre partie" << std::endl;
+                couleur(kMagenta);
+                std::cout << "---------------------------" << std::endl;
+                couleur(kReset);
+                //std::cout << "Taille de la carte -> " << lSize << " sur " << cSize << std::endl;
+                std::cout << "Nombre de coup -> " << nbCoup << std::endl;
+                std::cout << "Temps écoulé -> " << std::endl;
+                std::cout << "---------------------------" << std::endl;
+                std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
+                end = getch();
+                if (isdigit(end)) {
+                    break;
+                }
+            }
+        }
+        else {
+            while (true) {
+                clearScreen();
+                couleur(kMagenta);
+                std::cout << "---------------------------" << std::endl;
+                couleur(kBleu);
+                std::cout << "Vous avez perdu" << std::endl;
+                couleur(kMagenta);
+                std::cout << "---------------------------" << std::endl;
+                couleur(kReset);
+                //std::cout << "Taille de la carte -> " << lSize << " sur " << cSize << std::endl;
+                std::cout << "Nombre de coup -> " << nbCoup << std::endl;
+                std::cout << "Temps écoulé -> " << std::endl;
+                std::cout << "---------------------------" << std::endl;
+                std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
+                end = getch();
+                if (isdigit(end)) {
+                    break;
+                }
             }
         }
         return nbCoup;
-    }else {
+    }
+    else {
         modeAlea();
     }
     return 0;
