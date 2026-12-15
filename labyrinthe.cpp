@@ -137,6 +137,7 @@ bool initJeuFichier (const string & nomFichier,
 }
 
 
+
 bool initJeuFichier2Joueurs (const string & nomFichier, matrice2D & mat, position & posJoueur1, position & posJoueur2, position & posDrapeau) {
     ifstream ifs;
     ifs.open(nomFichier);
