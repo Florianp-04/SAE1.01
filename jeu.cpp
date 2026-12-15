@@ -3,13 +3,6 @@
 #include "termios.h"
 #include "unistd.h"
 #include "labyrinthe.h"
-#include <cstdlib>
-#include <ctime>
-
-void randint(const int & min, const int & max, int & res)
-{
-    res = min + rand() % (max - min + 1);
-}
 
 char getch() {
     char buf = 0;
@@ -141,7 +134,6 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
     afficheMatrice2D(mat);
 }
 
-
 void bougeJeton2Joueurs (matrice2D & mat, char deplacement, position & posP1, position & posP2, unsigned short & nbCoup) {
     //deplacement = getch();
     if (deplacement == kHaut && posP1.ordonnee > 0 && mat[posP1.ordonnee-1][posP1.abscisse] != kMur) {
@@ -224,60 +216,3 @@ void initMat (matrice2D & mat, unsigned nbligne, unsigned nbColumn,
         }
     }
 }
-
-void deplacementMob (matrice2D & mat,
-                    char deplacement,
-                    std::vector <position> & posGardes)
-{
-    unsigned deplacementMob = 0;
-    posGardes[0].ordonnee = 3;
-    posGardes[0].abscisse = 2;
-    unsigned direction;
-
-    while (deplacementMob<2) {
-        int direction;
-        randint(0, 3, direction);
-            if (direction == 0)
-            {
-                if (mat[posGardes[0].ordonnee - 1][posGardes[0].abscisse] != kMur
-                    && mat[posGardes[0].ordonnee - 1][posGardes[0].abscisse] != kPortail
-                    && mat[posGardes[0].ordonnee - 1][posGardes[0].abscisse] != kSymboleArrivee)
-                {
-                    deplacementMob+=1;
-                    posGardes[0].ordonnee -= 1;
-                }
-            }
-            else if (direction==1)
-            {
-                if (mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] != kMur
-                    && mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] != kPortail
-                    && mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] != kSymboleArrivee)
-                {
-                    deplacementMob+=1;
-                    posGardes[0].ordonnee += 1;
-                }
-            }
-            else if (direction==2)
-            {
-                if (mat[posGardes[0].ordonnee][posGardes[0].abscisse-1] != kMur
-                    && mat[posGardes[0].ordonnee][posGardes[0].abscisse-1] != kPortail
-                    && mat[posGardes[0].ordonnee][posGardes[0].abscisse-1] != kSymboleArrivee)
-                {
-                    deplacementMob+=1;
-                    posGardes[0].abscisse -= 1;
-                }
-            }
-            else if (direction==3)
-            {
-                if (mat[posGardes[0].ordonnee][posGardes[0].abscisse+1] != kMur
-                    && mat[posGardes[0].ordonnee][posGardes[0].abscisse+1] != kPortail
-                    && mat[posGardes[0].ordonnee][posGardes[0].abscisse+1] != kSymboleArrivee)
-                {
-                    deplacementMob+=1;
-                    posGardes[0].abscisse += 1;
-                }
-            }
-    }
-
-}
-
