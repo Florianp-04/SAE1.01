@@ -117,58 +117,6 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
     return 0;
 }
 
-unsigned short chargementFichierCamp (const std::string nomFichier,
-                                     std::vector <position> & portailDep,
-                                     std::vector <position> & portailArr,
-                                     position & cle,
-                                     std::vector <position> & garde,
-                                     position & ceinture) {
-    matrice2D matriceJeu;
-    position joueur;
-    position drapeau;
-
-    char move;
-    unsigned short end;
-    bool jeu;
-
-    clearScreen();
-
-    jeu = initJeuFichier(nomFichier, matriceJeu, joueur, drapeau, portailDep, portailArr, cle, garde, ceinture);
-    clearScreen();
-    if (jeu) {
-        unsigned short nbCoup (0);
-        afficheMatrice2D(matriceJeu);
-        while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
-            move = std::tolower(getch());
-            bougeJeton(matriceJeu, move, joueur, portailDep, portailArr, nbCoup);
-        }
-
-        while (true) {
-            clearScreen();
-            couleur(kMagenta);
-            std::cout << "---------------------------" << std::endl;
-            couleur(kBleu);
-            std::cout << "Résultat de votre partie" << std::endl;
-            couleur(kMagenta);
-            std::cout << "---------------------------" << std::endl;
-            couleur(kReset);
-            //std::cout << "Taille de la carte -> " << lSize << " sur " << cSize << std::endl;
-            std::cout << "Nombre de coup -> " << nbCoup << std::endl;
-            std::cout << "Temps écoulé -> " << std::endl;
-            std::cout << "---------------------------" << std::endl;
-            std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
-            end = getch();
-            if (isdigit(end)) {
-                break;
-            }
-        }
-        return nbCoup;
-    }else {
-        modeAlea();
-    }
-    return 0;
-}
-
 unsigned short modeCamp() {
     while (true) {
         unsigned short choice;
