@@ -1,8 +1,8 @@
-#include <jeu.h>
-#include <affichage.h>
-#include <termios.h>
-#include <unistd.h>
-#include <labyrinthe.h>
+#include "jeu.h"
+#include "affichage.h"
+#include "termios.h"
+#include "unistd.h"
+#include "labyrinthe.h"
 
 char getch() {
     char buf = 0;
@@ -19,103 +19,121 @@ char getch() {
     return buf;
 }
 
-void bougeJeton (matrice2D & mat, char deplacement, position & pos, position & posPortailDep, position & posPortailArr, unsigned short & nbCoup) {
+void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector <position> & posPortailDep, std::vector <position> & posPortailArr, unsigned short & nbCoup) {
     //deplacement = getch();
     if (deplacement == kHaut && pos.ordonnee > 0 && mat[pos.ordonnee-1][pos.abscisse] != kMur) {
-        if (pos.ordonnee-1 == posPortailDep.ordonnee && pos.abscisse == posPortailDep.abscisse) {
-            mat[pos.ordonnee][pos.abscisse] = kVide;
-            mat[posPortailArr.ordonnee-1][posPortailArr.abscisse] = kSymboleJoueur1;
-            pos.ordonnee = posPortailArr.ordonnee-1;
-            pos.abscisse = posPortailArr.abscisse;
-            nbCoup++;
-        }
-        else if (pos.ordonnee-1 == posPortailArr.ordonnee && pos.abscisse == posPortailArr.abscisse) {
-            mat[pos.ordonnee][pos.abscisse] = kVide;
-            mat[posPortailDep.ordonnee-1][posPortailDep.abscisse] = kSymboleJoueur1;
-            pos.ordonnee = posPortailDep.ordonnee-1;
-            pos.abscisse = posPortailDep.abscisse;
-            nbCoup++;
-        }
-        else {
+        if (mat[pos.ordonnee-1][pos.abscisse] == kVide || mat[pos.ordonnee-1][pos.abscisse] == kSymboleArrivee) {
             pos.ordonnee--;
             mat[pos.ordonnee+1][pos.abscisse] = kVide;
             mat[pos.ordonnee][pos.abscisse] = kSymboleJoueur1;
             nbCoup++;
         }
+        else {
+            for (int i=0; i<posPortailDep.size(); ++i){
+                if (pos.ordonnee-1 == posPortailDep[i].ordonnee && pos.abscisse == posPortailDep[i].abscisse) {
+                    mat[pos.ordonnee][pos.abscisse] = kVide;
+                    mat[posPortailArr[i].ordonnee-1][posPortailArr[i].abscisse] = kSymboleJoueur1;
+                    pos.ordonnee = posPortailArr[i].ordonnee-1;
+                    pos.abscisse = posPortailArr[i].abscisse;
+                    nbCoup++;
+                }
+                else if (pos.ordonnee-1 == posPortailArr[i].ordonnee && pos.abscisse == posPortailArr[i].abscisse) {
+                    mat[pos.ordonnee][pos.abscisse] = kVide;
+                    mat[posPortailDep[i].ordonnee-1][posPortailDep[i].abscisse] = kSymboleJoueur1;
+                    pos.ordonnee = posPortailDep[i].ordonnee-1;
+                    pos.abscisse = posPortailDep[i].abscisse;
+                    nbCoup++;
+                }
+            }
+        }
+
     }
 
     else if (deplacement == kBas && pos.ordonnee < mat.size()-1 && mat[pos.ordonnee+1][pos.abscisse] != kMur) {
-        if (pos.ordonnee+1 == posPortailDep.ordonnee && pos.abscisse == posPortailDep.abscisse) {
-            mat[pos.ordonnee][pos.abscisse] = kVide;
-            mat[posPortailArr.ordonnee+1][posPortailArr.abscisse] = kSymboleJoueur1;
-            pos.ordonnee = posPortailArr.ordonnee+1;
-            pos.abscisse = posPortailArr.abscisse;
-            nbCoup++;
-        }
-        else if (pos.ordonnee+1 == posPortailArr.ordonnee && pos.abscisse == posPortailArr.abscisse) {
-            mat[pos.ordonnee][pos.abscisse] = kVide;
-            mat[posPortailDep.ordonnee+1][posPortailDep.abscisse] = kSymboleJoueur1;
-            pos.ordonnee = posPortailDep.ordonnee+1;
-            pos.abscisse = posPortailDep.abscisse;
-            nbCoup++;
-        }
-        else {
+        if (mat[pos.ordonnee+1][pos.abscisse] == kVide || mat[pos.ordonnee+1][pos.abscisse] == kSymboleArrivee){
             pos.ordonnee++;
             mat[pos.ordonnee-1][pos.abscisse] = kVide;
             mat[pos.ordonnee][pos.abscisse] = kSymboleJoueur1;
             nbCoup++;
         }
+        else {
+            for (int i=0; i<posPortailDep.size(); ++i){
+                if (pos.ordonnee+1 == posPortailDep[i].ordonnee && pos.abscisse == posPortailDep[i].abscisse) {
+                    mat[pos.ordonnee][pos.abscisse] = kVide;
+                    mat[posPortailArr[i].ordonnee+1][posPortailArr[i].abscisse] = kSymboleJoueur1;
+                    pos.ordonnee = posPortailArr[i].ordonnee+1;
+                    pos.abscisse = posPortailArr[i].abscisse;
+                    nbCoup++;
+                }
+                else if (pos.ordonnee+1 == posPortailArr[i].ordonnee && pos.abscisse == posPortailArr[i].abscisse) {
+                    mat[pos.ordonnee][pos.abscisse] = kVide;
+                    mat[posPortailDep[i].ordonnee+1][posPortailDep[i].abscisse] = kSymboleJoueur1;
+                    pos.ordonnee = posPortailDep[i].ordonnee+1;
+                    pos.abscisse = posPortailDep[i].abscisse;
+                    nbCoup++;
+                }
+            }
+        }
     }
 
     else if (deplacement == kGauche && pos.abscisse > 0 && mat[pos.ordonnee][pos.abscisse-1] != kMur) {
-        if (pos.ordonnee == posPortailDep.ordonnee && pos.abscisse-1 == posPortailDep.abscisse) {
-            mat[pos.ordonnee][pos.abscisse] = kVide;
-            mat[posPortailArr.ordonnee][posPortailArr.abscisse-1] = kSymboleJoueur1;
-            pos.ordonnee = posPortailArr.ordonnee;
-            pos.abscisse = posPortailArr.abscisse-1;
-            nbCoup++;
-        }
-        else if (pos.ordonnee == posPortailArr.ordonnee && pos.abscisse-1 == posPortailArr.abscisse) {
-            mat[pos.ordonnee][pos.abscisse] = kVide;
-            mat[posPortailDep.ordonnee][posPortailDep.abscisse-1] = kSymboleJoueur1;
-            pos.ordonnee = posPortailDep.ordonnee;
-            pos.abscisse = posPortailDep.abscisse-1;
-            nbCoup++;
-
-        }
-        else {
+        if (mat[pos.ordonnee][pos.abscisse-1] == kVide || mat[pos.ordonnee+1][pos.abscisse] == kSymboleArrivee) {
             pos.abscisse--;
             mat[pos.ordonnee][pos.abscisse+1] = kVide;
             mat[pos.ordonnee][pos.abscisse] = kSymboleJoueur1;
             nbCoup++;
         }
+        else {
+            for (int i=0; i<posPortailDep.size(); ++i){
+                if (pos.ordonnee == posPortailDep[i].ordonnee && pos.abscisse-1 == posPortailDep[i].abscisse) {
+                    mat[pos.ordonnee][pos.abscisse] = kVide;
+                    mat[posPortailArr[i].ordonnee][posPortailArr[i].abscisse-1] = kSymboleJoueur1;
+                    pos.ordonnee = posPortailArr[i].ordonnee;
+                    pos.abscisse = posPortailArr[i].abscisse-1;
+                    nbCoup++;
+                }
+                else if (pos.ordonnee == posPortailArr[i].ordonnee && pos.abscisse-1 == posPortailArr[i].abscisse) {
+                    mat[pos.ordonnee][pos.abscisse] = kVide;
+                    mat[posPortailDep[i].ordonnee][posPortailDep[i].abscisse-1] = kSymboleJoueur1;
+                    pos.ordonnee = posPortailDep[i].ordonnee;
+                    pos.abscisse = posPortailDep[i].abscisse-1;
+                    nbCoup++;
+                }
+            }
+        }
     }
 
     else if (deplacement == kDroite && pos.abscisse < mat[0].size()-1 && mat[pos.ordonnee][pos.abscisse+1] != kMur) {
-        if (pos.ordonnee == posPortailDep.ordonnee && pos.abscisse+1 == posPortailDep.abscisse) {
-            mat[pos.ordonnee][pos.abscisse] = kVide;
-            mat[posPortailArr.ordonnee][posPortailArr.abscisse+1] = kSymboleJoueur1;
-            pos.ordonnee = posPortailArr.ordonnee;
-            pos.abscisse = posPortailArr.abscisse+1;
-            nbCoup++;
-        }
-        else if (pos.ordonnee == posPortailArr.ordonnee && pos.abscisse+1 == posPortailArr.abscisse) {
-            mat[pos.ordonnee][pos.abscisse] = kVide;
-            mat[posPortailDep.ordonnee][posPortailDep.abscisse+1] = kSymboleJoueur1;
-            pos.ordonnee = posPortailDep.ordonnee;
-            pos.abscisse = posPortailDep.abscisse+1;
-            nbCoup++;
-        }
-        else {
+        if (mat[pos.ordonnee][pos.abscisse+1] == kVide || mat[pos.ordonnee+1][pos.abscisse] == kSymboleArrivee) {
             pos.abscisse++;
             mat[pos.ordonnee][pos.abscisse-1] = kVide;
             mat[pos.ordonnee][pos.abscisse] = kSymboleJoueur1;
             nbCoup++;
         }
+        else {
+            for (int i=0; i<posPortailDep.size(); ++i){
+                if (pos.ordonnee == posPortailDep[i].ordonnee && pos.abscisse+1 == posPortailDep[i].abscisse) {
+                    mat[pos.ordonnee][pos.abscisse] = kVide;
+                    mat[posPortailArr[i].ordonnee][posPortailArr[i].abscisse+1] = kSymboleJoueur1;
+                    pos.ordonnee = posPortailArr[i].ordonnee;
+                    pos.abscisse = posPortailArr[i].abscisse+1;
+                    nbCoup++;
+                }
+                else if (pos.ordonnee == posPortailArr[i].ordonnee && pos.abscisse+1 == posPortailArr[i].abscisse) {
+                    mat[pos.ordonnee][pos.abscisse] = kVide;
+                    mat[posPortailDep[i].ordonnee][posPortailDep[i].abscisse+1] = kSymboleJoueur1;
+                    pos.ordonnee = posPortailDep[i].ordonnee;
+                    pos.abscisse = posPortailDep[i].abscisse+1;
+                    nbCoup++;
+                }
+            }
+        }
+
     }
     clearScreen();
     afficheMatrice2D(mat);
 }
+
 
 void bougeJeton2Joueurs (matrice2D & mat, char deplacement, position & posP1, position & posP2, unsigned short & nbCoup) {
     //deplacement = getch();
