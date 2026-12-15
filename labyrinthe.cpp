@@ -1,5 +1,5 @@
-#include <labyrinthe.h>
-#include <constantes.h>
+#include "labyrinthe.h"
+#include "constantes.h"
 #include <vector>
 #include <stack>
 #include <random>
@@ -14,204 +14,118 @@ bool estValide(int ordonnee, int abscisse, unsigned nbLignes, unsigned nbColonne
             abscisse > 0 && abscisse < static_cast<int>(nbColonnes) - 1);
 }
 
-bool initJeuFichier (const string & nomFichier, matrice2D & mat, position & posJoueur, position & posDrapeau) {
+bool initJeuFichier (const string & nomFichier,
+                    matrice2D & mat,
+                    position & posJoueur,
+                    position & posDrapeau,
+                    vector <position> & posPortailDep,
+                    vector <position> & posPortailArr,
+                    position & posCle,
+                    vector <position> & posGarde,
+                    position & posCeinture) {
     ifstream ifs;
+    string ligne, clef;
+    position pos;
+    char nbligne, nbColumn;
     ifs.open(nomFichier);
     if (!ifs.is_open()) {
         return false;
     }
-
-    string ligne, clef;
-    char nbligne, nbColumn;
-
-    getline(ifs, ligne);
-    nbligne = stoi(ligne.substr(ligne.find(':')+1));
-
-    getline(ifs, ligne);
-    nbColumn = stoi (ligne.substr(ligne.find(':')+1));
-
-    getline(ifs, ligne);
-    clef = ligne.substr(0, ligne.find(':'));
-    if (clef == "joueur") {
-        getline(ifs, ligne);
-        posJoueur.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
-
-        getline(ifs, ligne);
-        posJoueur.abscisse = stoi(ligne.substr(ligne.find(':')+1));
-    }
-
-    getline(ifs, ligne);
-    clef = ligne.substr(0, ligne.find(':'));
-    if (clef == "drapeau") {
-        getline(ifs, ligne);
-        posDrapeau.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
-
-        getline(ifs, ligne);
-        posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':')+1));
-    }
-
-    getline(ifs, ligne);
-    clef = ligne.substr(0, ligne.find(':'));
-    mat.resize(nbligne);
-    if (clef == "grille") {
-        for (unsigned i=0; i < nbligne; ++i) {
-            getline(ifs, ligne);
-            ligne = ligne.substr(2);
-            unsigned j = 0;
-            while (j < ligne.size()){
-                if (ligne[j]=='#') ligne[j] = kMur;
-                if (ligne[j]==' ') ligne[j] = kVide;
-                mat[i].push_back(ligne[j]);
-                ++j;
-            }
-        }
-    }
-
-    mat[posJoueur.ordonnee][posJoueur.abscisse] = kSymboleJoueur1;
-    mat[posDrapeau.ordonnee][posDrapeau.abscisse] = kSymboleArrivee;
-    ifs.close();
-
-
-    if (posJoueur.ordonnee < 0 || posJoueur.ordonnee > mat.size()-1 || posJoueur.abscisse < 0 || posJoueur.abscisse > mat[0].size()-1) return false;
-    else if (mat[posJoueur.ordonnee][posJoueur.abscisse]==kMur) return false;
-    else if (posDrapeau.ordonnee < 0 || posDrapeau.ordonnee > mat.size()-1 || posDrapeau.abscisse < 0 || posDrapeau.abscisse > mat[0].size()-1) return false;
-    else if (nbligne < 5 || nbColumn < 5 || nbligne % 2 == 0 || nbColumn % 2 == 0) return false;
-    else return true;
-}
-
-bool initJeuFichierCamp (const string & nomFichier,
-                        matrice2D & mat,
-                        position & posJoueur,
-                        position & posDrapeau,
-                        position & posPortailDep,
-                        position & posPortailArr,
-                        position & posCle,
-                        position & posGarde,
-                        position & posCeinture) {
-    ifstream ifs;
-    ifs.open(nomFichier);
-    if (!ifs.is_open()) {
-        return false;
-    }
-
-    string ligne, clef;
-    char nbligne, nbColumn;
-
-    getline(ifs, ligne);
-    nbligne = stoi(ligne.substr(ligne.find(':')+1));
-
-    getline(ifs, ligne);
-    nbColumn = stoi (ligne.substr(ligne.find(':')+1));
-
-    getline(ifs, ligne);
-    clef = ligne.substr(0, ligne.find(':'));
-    if (clef == "joueur") {
-        getline(ifs, ligne);
-        posJoueur.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
-
-        getline(ifs, ligne);
-        posJoueur.abscisse = stoi(ligne.substr(ligne.find(':')+1));
-    }
-
-    getline(ifs, ligne);
-    clef = ligne.substr(0, ligne.find(':'));
-    if (clef == "drapeau") {
-        getline(ifs, ligne);
-        posDrapeau.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
-
-        getline(ifs, ligne);
-        posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':')+1));
-    }
-
-    if (posPortailDep.abscisse != 0 && posPortailDep.ordonnee != 0) {
+    while (true) {
         getline(ifs, ligne);
         clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "portaildep") {
+        if (clef == "nbLignes") nbligne = stoi(ligne.substr(ligne.find(':')+1));
+        else if (clef == "nbColonnes") nbColumn = stoi (ligne.substr(ligne.find(':')+1));
+        if (clef == "joueur") {
             getline(ifs, ligne);
-            posPortailDep.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+            posJoueur.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
             getline(ifs, ligne);
-            posPortailDep.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+            posJoueur.abscisse = stoi(ligne.substr(ligne.find(':')+1));
         }
-    }
 
-    if (posPortailArr.abscisse != 0 && posPortailArr.ordonnee != 0) {
-        getline(ifs, ligne);
-        clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "portailarr") {
+        else if (clef == "drapeau") {
             getline(ifs, ligne);
-            posPortailArr.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+            posDrapeau.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
             getline(ifs, ligne);
-            posPortailArr.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+            posDrapeau.abscisse = stoi(ligne.substr(ligne.find(':')+1));
         }
-    }
 
-    if (posCle.abscisse != 0 && posCle.ordonnee != 0) {
-        getline(ifs, ligne);
-        clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "cle") {
+        else if (clef == "portailArr") {
+            getline(ifs, ligne);
+            pos.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+            getline(ifs, ligne);
+            pos.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+            posPortailArr.push_back(pos);
+        }
+
+        else if (clef == "portailDep") {
+            getline(ifs, ligne);
+            pos.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+
+            getline(ifs, ligne);
+            pos.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+            posPortailDep.push_back(pos);
+        }
+
+        else if (clef == "cle") {
             getline(ifs, ligne);
             posCle.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
             getline(ifs, ligne);
             posCle.abscisse = stoi(ligne.substr(ligne.find(':')+1));
         }
-    }
 
-    if (posGarde.abscisse != 0 && posGarde.ordonnee != 0) {
-        getline(ifs, ligne);
-        clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "garde") {
+        else if (clef == "garde") {
             getline(ifs, ligne);
-            posGarde.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
+            pos.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
             getline(ifs, ligne);
-            posGarde.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+            pos.abscisse = stoi(ligne.substr(ligne.find(':')+1));
+            posGarde.push_back(pos);
         }
-    }
 
-    if (posCeinture.abscisse != 0 && posCeinture.ordonnee != 0) {
-        getline(ifs, ligne);
-        clef = ligne.substr(0, ligne.find(':'));
-        if (clef == "ceinture") {
+        else if (clef == "ceinture") {
             getline(ifs, ligne);
             posCeinture.ordonnee = stoi(ligne.substr(ligne.find(':')+1));
 
             getline(ifs, ligne);
             posCeinture.abscisse = stoi(ligne.substr(ligne.find(':')+1));
         }
-    }
 
-    getline(ifs, ligne);
-    clef = ligne.substr(0, ligne.find(':'));
+        else if (clef == "grille") break;
+    }
     mat.resize(nbligne);
-    if (clef == "grille") {
-        for (unsigned i=0; i < nbligne; ++i) {
-            getline(ifs, ligne);
-            ligne = ligne.substr(2);
-            unsigned j = 0;
-            while (j < ligne.size()){
-                if (ligne[j]=='#') ligne[j] = kMur;
-                if (ligne[j]==' ') ligne[j] = kVide;
-                mat[i].push_back(ligne[j]);
-                ++j;
-            }
+    for (unsigned i=0; i < nbligne; ++i) {
+        getline(ifs, ligne);
+        ligne = ligne.substr(2);
+        unsigned j = 0;
+        while (j < ligne.size()){
+            if (ligne[j]=='#') ligne[j] = kMur;
+            if (ligne[j]==' ') ligne[j] = kVide;
+            mat[i].push_back(ligne[j]);
+            ++j;
         }
     }
 
+    for (int i=0; i<posPortailDep.size(); ++i) {
+        if (posPortailDep[i].abscisse != 0 && posPortailDep[i].ordonnee != 0) mat[posPortailDep[i].ordonnee][posPortailDep[i].abscisse] = kPortail;
+
+        if (posPortailArr[i].abscisse != 0 && posPortailArr[i].ordonnee != 0) mat[posPortailArr[i].ordonnee][posPortailArr[i].abscisse] = kPortail;
+    }
+
+    if (posCle.abscisse != 0 && posCle.ordonnee != 0) mat[posCle.ordonnee][posCle.abscisse] = kCle;
+
+    for (int i=0; i<posGarde.size(); ++i) {
+        if (posGarde[i].abscisse != 0 && posGarde[i].ordonnee != 0) mat[posGarde[i].ordonnee][posGarde[i].abscisse] = kGarde;
+    }
+
+    if (posCeinture.abscisse != 0 && posCeinture.ordonnee != 0) mat[posCeinture.ordonnee][posCeinture.abscisse] = kCeinture;
+
     mat[posJoueur.ordonnee][posJoueur.abscisse] = kSymboleJoueur1;
     mat[posDrapeau.ordonnee][posDrapeau.abscisse] = kSymboleArrivee;
-    if (posPortailDep.abscisse != 0 && posPortailDep.ordonnee != 0)
-        mat[posPortailDep.ordonnee][posPortailDep.abscisse] = kPortail;
-    if (posPortailArr.abscisse != 0 && posPortailArr.ordonnee != 0)
-        mat[posPortailArr.ordonnee][posPortailArr.abscisse] = kPortail;
-    if (posCle.abscisse != 0 && posCle.ordonnee != 0)
-        mat[posCle.ordonnee][posCle.abscisse] = kCle;
-    if (posGarde.abscisse != 0 && posGarde.ordonnee != 0)
-        mat[posGarde.ordonnee][posGarde.abscisse] = kGarde;
-    if (posCeinture.abscisse != 0 && posCeinture.ordonnee != 0)
-        mat[posCeinture.ordonnee][posCeinture.abscisse] = kCeinture;
     ifs.close();
 
 
@@ -221,6 +135,7 @@ bool initJeuFichierCamp (const string & nomFichier,
     else if (nbligne < 5 || nbColumn < 5 || nbligne % 2 == 0 || nbColumn % 2 == 0) return false;
     else return true;
 }
+
 
 bool initJeuFichier2Joueurs (const string & nomFichier, matrice2D & mat, position & posJoueur1, position & posJoueur2, position & posDrapeau) {
     ifstream ifs;
