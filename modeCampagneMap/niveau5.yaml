@@ -1,45 +1,76 @@
-nbLignes: 21
-nbColonnes: 21
+nbLignes: 25
+nbColonnes: 25
 joueur:
   ordonnee: 20
-  abscisse: 11
+  abscisse: 1
 drapeau:
   ordonnee: 1
   abscisse: 16
-portailArr:
-  ordonnee: 0
-  abscisse: 0
 portailDep:
-  ordonnee: 0
-  abscisse: 0
+  ordonnee: 3
+  abscisse: 5
+portailArr:
+  ordonnee: 19
+  abscisse: 17
+portailDep:
+  ordonnee: 5
+  abscisse: 11
+portailArr:
+  ordonnee: 15
+  abscisse: 3
+portailDep:
+  ordonnee: 7
+  abscisse: 3
+portailArr:
+  ordonnee: 21
+  abscisse: 21
+portailDep:
+  ordonnee: 11
+  abscisse: 5
+portailArr:
+  ordonnee: 17
+  abscisse: 15
+portailDep:
+  ordonnee: 13
+  abscisse: 19
+portailArr:
+  ordonnee: 23
+  abscisse: 9
 cle:
   ordonnee: 0
   abscisse: 0
 garde:
-  ordonnee: 2
-  abscisse: 4
+  ordonnee: 3
+  abscisse: 3
+garde:
+  ordonnee: 19
+  abscisse: 21
 ceinture:
   ordonnee: 0
   abscisse: 0
 grille:
-  ############### #####
-  ############### #####
-  ####              ###
-  #### ######## ### ###
-  #### ########  #  ###
-  #### ##########  ####
-  #### ######### #  ###
-  ##          #########
-  ## ########     #####
-  ## ############ #####
-  ##       ############
-  ######## ##    ######
-  ######## ## ## ######
-  ######## ## ## ######
-  ####        ##   ####
-  #### ###########    #
-  #    ########### ####
-  # ##          ## ####
-  # ######## ##### ####
-  #    ##### ##    ####
-  ########## ##########
+# #######################
+# #       #     #       #
+# ### ### ### # ### # ###
+#     # #   # #   # #   #
+####### ### # ### ##### #
+#     #     # #     #   #
+##### # ##### ##### # # #
+#     # #   #     # # # #
+# ##### # # # ### # # # #
+#       # #   #   # # # #
+# ############# ### # ###
+# #             #   #   #
+# ### ########### ### # #
+#   #   # #     # # # # #
+### # # # # # ### # # # #
+# # # # #   #   # #   # #
+# # ### # ##### # ##### #
+# #   # #   #   # #     #
+# ### # ### # # # # ### #
+#   #   #   # # #   #   #
+# # ##### ### # ##### ###
+# #     # #   # #   #   #
+# ### ### # ##### # ### #
+#   #     #       #     #
+####################### #
