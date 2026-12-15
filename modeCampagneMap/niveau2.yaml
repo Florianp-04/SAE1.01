@@ -6,6 +6,21 @@ joueur:
 drapeau:
   ordonnee: 1
   abscisse: 9
+portailArr:
+  ordonnee: 0
+  abscisse: 0
+portailDep:
+  ordonnee: 0
+  abscisse: 0
+cle:
+  ordonnee: 0
+  abscisse: 0
+garde:
+  ordonnee: 0
+  abscisse: 0
+ceinture:
+  ordonnee: 0
+  abscisse: 0
 grille:
   ###########
   #      ## #
