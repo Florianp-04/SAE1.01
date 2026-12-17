@@ -10,6 +10,6 @@ Ici vous trouverez toutes les informations du jeu.
 6 - MODE 2 JOUEURS
 
 Naviguez avec les chiffres
-Quittez avec 7
+Quittez avec 0
 
 Page 1/6
