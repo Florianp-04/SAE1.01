@@ -4,7 +4,7 @@
 #define AFFICHAGE_H
 
 // Fonctions d'affichage
-
+bool tableauDesScores();
 // Affiche la matrice (la map)
 void afficheMatrice2D (const matrice2D & mat);
 
