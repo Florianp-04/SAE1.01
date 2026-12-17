@@ -1,3 +1,5 @@
+#include <vector>
+
 #ifndef CONSTANTES_H
 #define CONSTANTES_H
 
@@ -14,6 +16,7 @@ const unsigned kJaune   (33);
 const unsigned kBleu    (34);
 const unsigned kMagenta (35);
 const unsigned kCyan    (36);
+const std::vector<size_t> kCouleur {kNoir,kRouge,kVert,kJaune,kBleu,kMagenta,kCyan};
 
 // Mouvement
 const char kHaut ('z');
