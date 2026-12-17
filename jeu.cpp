@@ -137,11 +137,10 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
                 }
             }
         }
-
     }
     clearScreen();
 
-    afficheMatrice2DNuit(mat);
+    afficheMatrice2DJour(mat);
 }
 
 void bougeJeton2Joueurs (matrice2D & mat, char deplacement, position & posP1, position & posP2, unsigned short & nbCoup) {

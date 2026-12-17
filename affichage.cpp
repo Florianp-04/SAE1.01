@@ -105,6 +105,17 @@ void afficheMatrice2DJour (const matrice2D & mat) {
                 couleur(kReset);
             }else if (mat[y][x] == kMur) {
                 couleur(kMagenta);
+                couleur(kMagenta);
+                std::cout << mat[y][x];
+                couleur(kReset);
+            }else if (mat[y][x] == kGarde) {
+                couleur(kJaune);
+                std::cout << mat[y][x];
+                couleur(kReset);
+            }else if (mat[y][x]== kCeinture){
+                int couleurTmp;
+                randint(0, 6, couleurTmp);
+                couleur(kCouleur[couleurTmp]);
                 std::cout << mat[y][x];
                 couleur(kReset);
             }else if (mat[y][x] == kPortail) {
@@ -180,13 +191,11 @@ void afficheMatrice2DNuit (const matrice2D & mat) {
                 std::cout << mat[y][x];
                 couleur(kReset);
             }else if (mat[y][x] == kGarde) {
-                std::cout << '|';
                 couleur(kJaune);
                 std::cout << mat[y][x];
                 couleur(kReset);
             }else if (mat[y][x]== kCeinture){
                 int couleurTmp;
-                std::cout << '|';
                 randint(0, 6, couleurTmp);
                 couleur(kCouleur[couleurTmp]);
                 std::cout << mat[y][x];

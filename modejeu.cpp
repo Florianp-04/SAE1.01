@@ -69,9 +69,7 @@ unsigned short modeAlea () {
         std::cout << "---------------------------" << std::endl;
         std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
         end = getch();
-        if (isdigit(end)) {
-            break;
-        }
+        break;
     }
 
     return nbCoup;
@@ -123,9 +121,7 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
                 std::cout << "---------------------------" << std::endl;
                 std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
                 end = getch();
-                if (isdigit(end)) {
-                    break;
-                }
+                break;
             }
             tabNbCoup.push_back(nbCoup);
         }
@@ -145,9 +141,7 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
                 std::cout << "---------------------------" << std::endl;
                 std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
                 end = getch();
-                if (isdigit(end)) {
-                    break;
-                }
+                break;
             }
         }
         return nbCoup;
@@ -315,9 +309,7 @@ unsigned short mode2Joueurs (const std::string nomFichier) {
             std::cout << "---------------------------" << std::endl;
             std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
             end = getch();
-            if (isdigit(end)) {
-                break;
-            }
+            break;
         }
         return nbCoup;
     }else {
