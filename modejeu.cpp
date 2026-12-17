@@ -7,6 +7,7 @@
 #include "menu.h"
 #include "labyrinthe.h"
 #include "niveau.h"
+#include <fstream>
 
 unsigned short foncNbCoup (std::vector <unsigned short> tabNbCoup) {
     unsigned short nbCoup = 0;
@@ -69,7 +70,9 @@ unsigned short modeAlea () {
         std::cout << "---------------------------" << std::endl;
         std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
         end = getch();
-        break;
+        if (isdigit(end)) {
+            break;
+        }
     }
 
     return nbCoup;
@@ -81,7 +84,7 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
     position joueur, drapeau, posCle, posCeinture;
     std::vector <position> posPortailDep, posPortailArr, posGarde;
 
-
+    int direction = 0 ;
     int fin = 0;
     char move;
     unsigned short end;
@@ -91,7 +94,6 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
     clearScreen();
 
     jeu = initJeuFichier(nomFichier, matriceJeu, joueur, drapeau, posPortailDep, posPortailArr, posCle, posGarde, posCeinture);
-    std::vector<int> direction(posGarde.size(), 0);
     clearScreen();
     if (jeu) {
         afficheMatrice2D(matriceJeu);
@@ -105,6 +107,7 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
             if (posGarde[0].ordonnee != 0 && posGarde[0].abscisse != 0) {
                 deplacementMob(matriceJeu,posGarde,direction);
             }
+
         }
         if (fin == 0) {
             while (true) {
@@ -122,7 +125,9 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
                 std::cout << "---------------------------" << std::endl;
                 std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
                 end = getch();
-                break;
+                if (isdigit(end)) {
+                    break;
+                }
             }
             tabNbCoup.push_back(nbCoup);
         }
@@ -142,7 +147,9 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
                 std::cout << "---------------------------" << std::endl;
                 std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
                 end = getch();
-                break;
+                if (isdigit(end)) {
+                    break;
+                }
             }
         }
         return nbCoup;
@@ -211,6 +218,8 @@ unsigned short modeCamp() {
     std::vector <unsigned short> tabNbCoup;
     int compteur = 1;
     unsigned short choice, nbCoup;
+    std::ofstream ofs;
+    std::string nom;
 
     while (true) {
         clearScreen();
@@ -233,7 +242,10 @@ unsigned short modeCamp() {
     if (choice != 0) {
         while (compteur != 10) {
             if (compteur == 1) niveau1(tabNbCoup);
-            else if (compteur == 2) niveau2(tabNbCoup);
+            else if (compteur == 2) {
+                niveau2(tabNbCoup);
+                std::cout << "gros caca qui pue" << std::endl;
+            }
             else if (compteur == 3) niveau3(tabNbCoup);
             else if (compteur == 4) niveau4(tabNbCoup);
             else if (compteur == 5) niveau5(tabNbCoup);
@@ -251,8 +263,21 @@ unsigned short modeCamp() {
             std::cout << "---------------------------" << std::endl;
             couleur(kReset);
             std::cout << "total de coup : " << nbCoup << std::endl << std::endl;
-            if (compteur < 9) {
+            if (compteur < 4) {
                 std::cout << "Appuyer sur une touche pour entrer dans le monde " << compteur+1 << std::endl;
+            }
+            if (compteur == 1) {
+                ofs.open("../../save/scores.yaml", std::ios::app);
+                std::cout << "Entrez votre nom dans le classement : " << compteur+1 << std::endl;
+                std::cin >> nom;
+                ofs << nom << ':' << nbCoup << std::endl;
+                clearScreen();
+                std::cout << "---------------------------" << std::endl;
+                couleur(kBleu);
+                std::cout << "CLASSEMENT JOUEURS" << std::endl;
+                couleur(kMagenta);
+                std::cout << "---------------------------" << std::endl;
+                tableauDesScores();
             }
             couleur(kRouge);
             std::cout << "0 -> Quitter le mode CAMPAGNE" << std::endl;
@@ -310,7 +335,9 @@ unsigned short mode2Joueurs (const std::string nomFichier) {
             std::cout << "---------------------------" << std::endl;
             std::cout << "Appuyez sur un chiffre pour retourner au menu de jeu" << std::endl;
             end = getch();
-            break;
+            if (isdigit(end)) {
+                break;
+            }
         }
         return nbCoup;
     }else {
