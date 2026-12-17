@@ -84,7 +84,6 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
     position joueur, drapeau, posCle, posCeinture;
     std::vector <position> posPortailDep, posPortailArr, posGarde;
 
-    int direction = 0 ;
     int fin = 0;
     char move;
     unsigned short end;
@@ -94,6 +93,7 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
     clearScreen();
 
     jeu = initJeuFichier(nomFichier, matriceJeu, joueur, drapeau, posPortailDep, posPortailArr, posCle, posGarde, posCeinture);
+    std::vector <int> direction (posGarde.size(),0);
     clearScreen();
     if (jeu) {
         afficheMatrice2D(matriceJeu);
