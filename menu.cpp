@@ -97,6 +97,26 @@ void menuRegle() {
     }
 }
 
+void menuClassment() {
+    while (true) {
+        unsigned choice (0);
+        clearScreen();
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kBleu);
+        std::cout << "CLASSEMENT JOUEURS" << std::endl;
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kReset);
+        tableauDesScores();
+        couleur(kRouge);
+        std::cout << "0 -> Quitter" << std::endl;
+        couleur(kReset);
+        choice = getchc() - 48;
+        if (choice == 0) break;
+    }
+}
+
 void menu() {
     while (true) {
         unsigned short choice;
@@ -113,6 +133,7 @@ void menu() {
         std::cout << "1 -> Jouer" << std::endl;
         std::cout << "2 -> Règles" << std::endl;
         std::cout << "3 -> Paramètres" << std::endl;
+        std::cout << "4 -> Classement" << std::endl;
         couleur(kRouge);
         std::cout << "0 -> Quitter" << std::endl;
         couleur(kReset);
@@ -123,6 +144,8 @@ void menu() {
             menuJouer();
         }else if (choice == 2) {
             menuRegle();
+        }else if (choice == 4) {
+            menuClassment();
         }else if ( choice == 0) {
             break;
         }
