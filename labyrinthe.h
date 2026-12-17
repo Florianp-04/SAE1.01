@@ -1,4 +1,4 @@
-#include <type.h>
+#include "type.h"
 
 #ifndef LABYRINTHE_H
 #define LABYRINTHE_H

@@ -1,4 +1,5 @@
 //#include <iostream>
+#include "menu.h"
 #include <cctype>
 
 // Fichiers segmentés
