@@ -8,8 +8,9 @@ Ici vous trouverez toutes les informations du jeu.
 4 - MODE CAMPAGNE
 5 - MODE CHARGEMENT DE FICHIER
 6 - MODE 2 JOUEURS
+7 - MODE CHOIX NIVEAU
 
 Naviguez avec les chiffres
 Quittez avec 0
 
-Page 1/6
+Page 1/7
