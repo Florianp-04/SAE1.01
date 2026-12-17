@@ -229,7 +229,7 @@ void initMat (matrice2D & mat, unsigned nbligne, unsigned nbColumn,
 void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, std::vector<int> & direction) {
     unsigned deplacementMob = 0;
     int aleatoire = 0 ;
-    for (int i = 0; i < posGardes.size(); ++i){
+    for (int i = 0 ; i < posGardes.size() ; ++i){
         while (deplacementMob<1) {
             if (direction[i] == 0) {
                 if ((mat[posGardes[i].ordonnee - 1][posGardes[i].abscisse] == kVide || mat[posGardes[i].ordonnee - 1][posGardes[i].abscisse] == kSymboleJoueur1) && posGardes[i].ordonnee-1 > 0) {
@@ -274,7 +274,7 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, std::ve
             }
 
             else if (direction[i] == 3){
-                if ((mat[posGardes[i].ordonnee][posGardes[i].abscisse+1] == kVide || mat[posGardes[i].ordonnee][posGardes[i].abscisse+1] == kSymboleJoueur1) && posGardes[i].ordonnee+1< mat[0].size()) {
+                if ((mat[posGardes[i].ordonnee][posGardes[i].abscisse+1] == kVide || mat[posGardes[i].ordonnee][posGardes[i].abscisse+1] == kSymboleJoueur1) && posGardes[i].abscisse+1< mat[0].size()) {
                     deplacementMob+=1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
                     posGardes[i].abscisse += 1;
@@ -287,11 +287,13 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, std::ve
                 }
             }
 
-            randint(0, 10000000, aleatoire);
+            randint(0, 1000, aleatoire);
             if (aleatoire%2==0) {
-                while (direction[i] == 3) {
+                int anciennedirection = direction[i];
+                while(direction[i]==anciennedirection){
                     randint(0, 3, direction[i]);
                 }
+
             }
         }
         deplacementMob = 0;
