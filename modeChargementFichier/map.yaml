@@ -1,16 +1,133 @@
-nbLignes: 7
-nbColonnes: 11
+nbLignes: 49
+nbColonnes: 49
 joueur:
   ordonnee: 1
   abscisse: 1
 drapeau:
-  ordonnee: 5
+  ordonnee: 33
+  abscisse: 15
+portailArr:
+  ordonnee: 39
+  abscisse: 30
+portailDep:
+  ordonnee: 27
+  abscisse: 19
+portailArr:
+  ordonnee: 9
+  abscisse: 13
+portailDep:
+  ordonnee: 19
+  abscisse: 43
+portailArr:
+  ordonnee: 41
+  abscisse: 1
+portailDep:
+  ordonnee: 47
+  abscisse: 33
+portailArr:
+  ordonnee: 41
+  abscisse: 11
+portailDep:
+  ordonnee: 15
+  abscisse: 11
+portailArr:
+  ordonnee: 45
+  abscisse: 45
+portailDep:
+  ordonnee: 19
+  abscisse: 33
+portailArr:
+  ordonnee: 3
   abscisse: 9
+portailDep:
+  ordonnee: 9
+  abscisse: 37
+portailArr:
+  ordonnee: 35
+  abscisse: 41
+portailDep:
+  ordonnee: 7
+  abscisse: 9
+portailArr:
+  ordonnee: 5
+  abscisse: 29
+portailDep:
+  ordonnee: 29
+  abscisse: 27
+portailArr:
+  ordonnee: 41
+  abscisse: 18
+portailDep:
+  ordonnee: 27
+  abscisse: 39
+portailArr:
+  ordonnee: 23
+  abscisse: 33
+portailDep:
+  ordonnee: 31
+  abscisse: 9
+portailArr:
+  ordonnee: 29
+  abscisse: 14
+portailDep:
+  ordonnee: 31
+  abscisse: 1
+cle:
+  ordonnee: 0
+  abscisse: 0
+garde:
+  ordonnee: 0
+  abscisse: 0
+ceinture:
+  ordonnee: 0
+  abscisse: 0
 grille:
-  ###########
-  #   #     #
-  # # # ### #
-  # #     # #
-  # ##### # #
-  #       # #
-  ###########
+  #################################################
+  # #   #               #               #   #     #
+  # # # # ######### ### ########### ### # # # ### #
+  #   # # #         # # #           # #   # #   # #
+  ##### ### ######### # # ########### ##### ### # #
+  #   # #   #   #     #   # #           # # #   # #
+  # # # # ### # # # ####### # ### ##### # # # ### #
+  # #   # #   #   #   #   #   #   #   #   # # #   #
+  # ##### ####### ### # # # ### ### # ### # # ### #
+  #       #     #   # # # #   #   # #   # # #   # #
+  ######### ### ### # # # # ##### # # ### # ### # #
+  #   #       # #   # # #   #     # #     #     # #
+  # # # ##### # ##### # ##### ##### ############# #
+  # #   # #   # #     #   # #   # # #   #       # #
+  # ##### # ### # ####### # ### # # ### # # ##### #
+  #   #   # #   #   #         # # #   #   # #     #
+  ### ### # ### ### # ######### # ### ##### # #####
+  #       #   # #   #     #     #           #   # #
+  ########### # # # ##### # ##### ######### ### # #
+  #   #     # #   # #     # #       #   #   # #   #
+  # # # ### # ##### # ##### # ####### # # ### ### #
+  # # #   # #     # #     # #     #   # #       # #
+  # # ### # ##### # ##### # ### ### ### ##### ### #
+  # #   # #       # #     # #   #   #   #   # #   #
+  # ### # ######### # ##### ### # ### ### # # # ###
+  #   # #   #   #   #     #   # # # # #   # # #   #
+  # # # ### # ### ####### ### ### # # # ### ##### #
+  # # #     #   #   #   # # #   #   #   # #       #
+  # # # ####### ### ### # # ### ### ##### #########
+  # # # #     #     #   # #   #     #       #     #
+  # # # # ### ### ### # # # ######### ### ### ### #
+  # # # #   #   #   # # # #   #       #   #     # #
+  ### ### ##### ### # # # ### # ####### ### ##### #
+  #   #   #     # #   # #   #         #     #     #
+  # ### ### ##### ### ##### ############# ### ### #
+  # #     # #     #   #     #           #   #   # #
+  # # ##### # # ### ### ##### ######### ### ### ###
+  #   #     # #     #   #     #     #   #     #   #
+  ##### # ########### ##### ### ### # ####### ### #
+  #     # #         #     #   #   # # #     # #   #
+  # ##### # ####### ##### ### # # ### # ### ### # #
+  # #   # # #     #     #     # # #   # #     # # #
+  # # # # # # ##### ### ####### # # ### ##### # # #
+  # # #   # # #   #   #       # #   #       # # # #
+  # # ##### # # # ### ####### # ########### # # # #
+  # # #   # # # #     #   #   # #         # # # # #
+  # ### # # # # ####### # ##### # ####### # # # # #
+  #     #     #         #         #         #   # #
+  #################################################

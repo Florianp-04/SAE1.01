@@ -19,7 +19,7 @@ void niveau4() {
 }
 
 void niveau5() {
-
+    modeFichierCharge("../../modeCampagneMap/niveau5.yaml");
 }
 
 void niveau6() {

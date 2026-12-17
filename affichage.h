@@ -8,6 +8,9 @@
 // Affiche la matrice (la map)
 void afficheMatrice2D (const matrice2D & mat);
 
+// Affiche la matrice à un rayon max autour du joueur uniquement
+void afficheMatrice2DJour (const matrice2D & mat);
+
 // Clear le terminal
 void clearScreen ();
 

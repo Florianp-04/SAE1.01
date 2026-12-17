@@ -94,7 +94,10 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
             if (fin == 1) break;
             move = std::tolower(getch());
             bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup);
-            deplacementMob(matriceJeu,posGarde,direction);
+            if (posGarde[0].ordonnee != 0 && posGarde[0].abscisse != 0) {
+                deplacementMob(matriceJeu,posGarde,direction);
+            }
+
         }
         if (fin == 0) {
             while (true) {
