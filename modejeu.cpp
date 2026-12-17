@@ -97,7 +97,6 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
             if (posGarde[0].ordonnee != 0 && posGarde[0].abscisse != 0) {
                 deplacementMob(matriceJeu,posGarde,direction);
             }
-
         }
         if (fin == 0) {
             while (true) {
