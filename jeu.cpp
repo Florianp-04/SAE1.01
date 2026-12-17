@@ -228,17 +228,17 @@ void initMat (matrice2D & mat, unsigned nbligne, unsigned nbColumn,
 
 void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & direction)
 {
-    unsigned deplacementMob = 0;
-
-    while (deplacementMob<1) {
+    for (int i=0; i<posGardes.size(); i++){
+        unsigned deplacementMob = 0;
+        while (deplacementMob<1) {
             if (direction == 0)
             {
-                if (mat[posGardes[0].ordonnee - 1][posGardes[0].abscisse] == kVide)
+                if (mat[posGardes[i].ordonnee - 1][posGardes[i].abscisse] == kVide && posGardes[i].ordonnee-1 > 0)
                 {
                     deplacementMob+=1;
-                    mat[posGardes[0].ordonnee][posGardes[0].abscisse] = kVide;
-                    posGardes[0].ordonnee -= 1;
-                    mat[posGardes[0].ordonnee][posGardes[0].abscisse] = kGarde;
+                    mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
+                    posGardes[i].ordonnee -= 1;
+                    mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
                 }
 
                 else {
@@ -247,12 +247,12 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & d
             }
             else if (direction==1)
             {
-                if (mat[posGardes[0].ordonnee + 1][posGardes[0].abscisse] == kVide)
+                    if (mat[posGardes[i].ordonnee + 1][posGardes[i].abscisse] == kVide && posGardes[i].ordonnee+1< mat.size())
                 {
                     deplacementMob+=1;
-                    mat[posGardes[0].ordonnee][posGardes[0].abscisse] = kVide;
-                    posGardes[0].ordonnee += 1;
-                    mat[posGardes[0].ordonnee][posGardes[0].abscisse] = kGarde;
+                    mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
+                    posGardes[i].ordonnee += 1;
+                    mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
                 }
                 else {
                     randint(0, 3, direction);
@@ -260,12 +260,12 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & d
             }
             else if (direction==2)
             {
-                if (mat[posGardes[0].ordonnee][posGardes[0].abscisse-1] == kVide)
+                if (mat[posGardes[i].ordonnee][posGardes[i].abscisse-1] == kVide && posGardes[i].abscisse-1 > 0)
                 {
                     deplacementMob+=1;
-                    mat[posGardes[0].ordonnee][posGardes[0].abscisse] = kVide;
-                    posGardes[0].abscisse -= 1;
-                    mat[posGardes[0].ordonnee][posGardes[0].abscisse] = kGarde;
+                    mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
+                    posGardes[i].abscisse -= 1;
+                    mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
                 }
                 else {
                     randint(0, 3, direction);
@@ -273,18 +273,18 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & d
             }
             else if (direction==3)
             {
-                if (mat[posGardes[0].ordonnee][posGardes[0].abscisse+1] == kVide)
+                if (mat[posGardes[i].ordonnee][posGardes[i].abscisse+1] == kVide && posGardes[i].ordonnee+1< mat[0].size())
                 {
                     deplacementMob+=1;
-                    mat[posGardes[0].ordonnee][posGardes[0].abscisse] = kVide;
-                    posGardes[0].abscisse += 1;
-                    mat[posGardes[0].ordonnee][posGardes[0].abscisse] = kGarde;
+                    mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
+                    posGardes[i].abscisse += 1;
+                    mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
                 }
                 else {
                     randint(0, 3, direction);
                 }
             }
-    }
-
+        }
+    }   
 }
 
