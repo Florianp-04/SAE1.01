@@ -1,5 +1,5 @@
 #include "type.h"
-
+#include <string>
 #ifndef LABYRINTHE_H
 #define LABYRINTHE_H
 
