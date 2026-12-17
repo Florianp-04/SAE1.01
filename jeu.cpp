@@ -86,7 +86,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
     }
 
     else if (deplacement == kGauche && pos.abscisse > 0 && mat[pos.ordonnee][pos.abscisse-1] != kMur) {
-        if (mat[pos.ordonnee][pos.abscisse-1] == kVide || mat[pos.ordonnee][pos.abscisse-1] == kSymboleArrivee) {
+        if (mat[pos.ordonnee][pos.abscisse-1] == kVide || mat[pos.ordonnee+1][pos.abscisse] == kSymboleArrivee) {
             pos.abscisse--;
             mat[pos.ordonnee][pos.abscisse+1] = kVide;
             mat[pos.ordonnee][pos.abscisse] = kSymboleJoueur1;
@@ -113,7 +113,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
     }
 
     else if (deplacement == kDroite && pos.abscisse < mat[0].size()-1 && mat[pos.ordonnee][pos.abscisse+1] != kMur) {
-        if (mat[pos.ordonnee][pos.abscisse+1] == kVide || mat[pos.ordonnee][pos.abscisse+1] == kSymboleArrivee) {
+        if (mat[pos.ordonnee][pos.abscisse+1] == kVide || mat[pos.ordonnee+1][pos.abscisse] == kSymboleArrivee) {
             pos.abscisse++;
             mat[pos.ordonnee][pos.abscisse-1] = kVide;
             mat[pos.ordonnee][pos.abscisse] = kSymboleJoueur1;
@@ -137,10 +137,10 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
                 }
             }
         }
+
     }
     clearScreen();
-
-    afficheMatrice2DJour(mat);
+    afficheMatrice2D(mat);
 }
 
 void bougeJeton2Joueurs (matrice2D & mat, char deplacement, position & posP1, position & posP2, unsigned short & nbCoup) {
@@ -226,65 +226,74 @@ void initMat (matrice2D & mat, unsigned nbligne, unsigned nbColumn,
     }
 }
 
-void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & direction)
-{
-    for (int i=0; i<posGardes.size(); i++){
-        unsigned deplacementMob = 0;
+void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, std::vector<int> & direction) {
+    unsigned deplacementMob = 0;
+    int aleatoire = 0 ;
+    for (int i = 0; i < posGardes.size(); ++i){
         while (deplacementMob<1) {
-            if (direction == 0)
-            {
-                if ((mat[posGardes[i].ordonnee - 1][posGardes[i].abscisse] == kVide || mat[posGardes[i].ordonnee - 1][posGardes[i].abscisse] == kSymboleJoueur1) && posGardes[i].ordonnee-1 > 0)
-                {
+            if (direction[i] == 0) {
+                if ((mat[posGardes[i].ordonnee - 1][posGardes[i].abscisse] == kVide || mat[posGardes[i].ordonnee - 1][posGardes[i].abscisse] == kSymboleJoueur1) && posGardes[i].ordonnee-1 > 0) {
                     deplacementMob+=1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
                     posGardes[i].ordonnee -= 1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
                 }
-
                 else {
-                    randint(0, 3, direction);
+                    while (direction[i] == 0) {
+                        randint(0, 3, direction[i]);
+                    }
                 }
             }
-            else if (direction==1)
-            {
-                if ((mat[posGardes[i].ordonnee + 1][posGardes[i].abscisse] == kVide || mat[posGardes[i].ordonnee + 1][posGardes[i].abscisse] == kSymboleJoueur1)  && posGardes[i].ordonnee+1< mat.size())
-                {
+
+            else if (direction[i] == 1){
+                if ((mat[posGardes[i].ordonnee + 1][posGardes[i].abscisse] == kVide || mat[posGardes[i].ordonnee + 1][posGardes[i].abscisse] == kSymboleJoueur1)  && posGardes[i].ordonnee+1< mat.size()){
                     deplacementMob+=1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
                     posGardes[i].ordonnee += 1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
                 }
                 else {
-                    randint(0, 3, direction);
+                    while (direction[i] == 1) {
+                        randint(0, 3, direction[i]);
+                    }
                 }
             }
-            else if (direction==2)
-            {
-                if ((mat[posGardes[i].ordonnee][posGardes[i].abscisse-1] == kVide || mat[posGardes[i].ordonnee][posGardes[i].abscisse-1] == kSymboleJoueur1) && posGardes[i].abscisse-1 > 0)
-                {
+
+            else if (direction[i] == 2){
+                if ((mat[posGardes[i].ordonnee][posGardes[i].abscisse-1] == kVide || mat[posGardes[i].ordonnee][posGardes[i].abscisse-1] == kSymboleJoueur1) && posGardes[i].abscisse-1 > 0){
                     deplacementMob+=1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
                     posGardes[i].abscisse -= 1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
                 }
                 else {
-                    randint(0, 3, direction);
+                    while (direction[i] == 2) {
+                        randint(0, 3, direction[i]);
+                    }
                 }
             }
-            else if (direction==3)
-            {
-                if ((mat[posGardes[i].ordonnee][posGardes[i].abscisse+1] == kVide || mat[posGardes[i].ordonnee][posGardes[i].abscisse+1] == kSymboleJoueur1) && posGardes[i].ordonnee+1< mat[0].size())
-                {
+
+            else if (direction[i] == 3){
+                if ((mat[posGardes[i].ordonnee][posGardes[i].abscisse+1] == kVide || mat[posGardes[i].ordonnee][posGardes[i].abscisse+1] == kSymboleJoueur1) && posGardes[i].ordonnee+1< mat[0].size()) {
                     deplacementMob+=1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
                     posGardes[i].abscisse += 1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
                 }
                 else {
-                    randint(0, 3, direction);
+                    while (direction[i] == 3) {
+                        randint(0, 3, direction[i]);
+                    }
+                }
+            }
+
+            randint(0, 10000000, aleatoire);
+            if (aleatoire%2==0) {
+                while (direction[i] == 3) {
+                    randint(0, 3, direction[i]);
                 }
             }
         }
+        deplacementMob = 0;
     }
 }
-
