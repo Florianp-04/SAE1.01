@@ -22,18 +22,18 @@ void niveau5(std::vector <unsigned short> & tabNbCoup) {
     modeFichierCharge("../../modeCampagneMap/niveau5.yaml", tabNbCoup);
 }
 
-void niveau6(std::vector <unsigned short> & tabNnbCoup) {
+void niveau6(std::vector <unsigned short> & tabNbCoup) {
+    modeFichierCharge("../../modeCampagneMap/niveau6.yaml", tabNbCoup);
+}
+
+void niveau7(std::vector <unsigned short> & tabNbCoup) {
 
 }
 
-void niveau7(std::vector <unsigned short> & tabNnbCoup) {
+void niveau8(std::vector <unsigned short> & tabNbCoup) {
 
 }
 
-void niveau8(std::vector <unsigned short> & tabNnbCoup) {
-
-}
-
-void niveau9(std::vector <unsigned short> & tabNnbCoup) {
+void niveau9(std::vector <unsigned short> & tabNbCoup) {
 
 }
