@@ -81,7 +81,7 @@ unsigned short modeFichierCharge (const std::string nomFichier, std::vector <uns
     position joueur, drapeau, posCle, posCeinture;
     std::vector <position> posPortailDep, posPortailArr, posGarde;
 
-    int direction = 0 ;
+    std::vector<int> direction(0) ;
     int fin = 0;
     char move;
     unsigned short end;
