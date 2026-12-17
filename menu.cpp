@@ -25,6 +25,7 @@ char getchc() {
 void menuJouer() {
     while (true) {
         unsigned short choice;
+        std::vector <unsigned short> tabNbCoup;
 
         clearScreen();
         couleur(kMagenta);
@@ -39,8 +40,9 @@ void menuJouer() {
         std::cout << "2 -> Mode campagne" << std::endl;
         std::cout << "3 -> Mode chargement de fichier" << std::endl;
         std::cout << "4 -> Mode 2 joueurs" << std::endl;
+        std::cout << "5 -> Mode Choix niveau" << std::endl;
         couleur(kRouge);
-        std::cout << "5 -> Retour" << std::endl;
+        std::cout << "0 -> Retour" << std::endl;
         couleur(kReset);
 
         choice = getchc() - 48;
@@ -50,10 +52,12 @@ void menuJouer() {
         }else if (choice == 2){
             modeCamp();
         }else if (choice == 3) {
-            modeFichierCharge("../../modeChargementFichier/map.yaml");
+            modeFichierCharge("../../modeChargementFichier/map.yaml", tabNbCoup);
         }else if (choice == 4) {
             mode2Joueurs("../../mode2JoueursMap/map.yaml");
         }else if (choice == 5) {
+            modeChoixNiveau();
+        }else if (choice == 0) {
             break;
         }
     }
@@ -84,7 +88,7 @@ void menuRegle() {
             page("../../regle/reglep5.txt");
         }else if ( choice == 6) {
             page("../../regle/reglep6.txt");
-        }else if ( choice == 7) {
+        }else if ( choice == 0) {
             break;
         }
 
@@ -108,7 +112,7 @@ void menu() {
         std::cout << "2 -> Règles" << std::endl;
         std::cout << "3 -> Paramètres" << std::endl;
         couleur(kRouge);
-        std::cout << "4 -> Quitter" << std::endl;
+        std::cout << "0 -> Quitter" << std::endl;
         couleur(kReset);
 
         choice = getchc() - 48;
@@ -117,7 +121,7 @@ void menu() {
             menuJouer();
         }else if (choice == 2) {
             menuRegle();
-        }else if ( choice == 4) {
+        }else if ( choice == 0) {
             break;
         }
 

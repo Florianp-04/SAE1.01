@@ -8,6 +8,15 @@
 #include "labyrinthe.h"
 #include "niveau.h"
 
+unsigned short foncNbCoup (std::vector <unsigned short> tabNbCoup) {
+    unsigned short nbCoup = 0;
+    for (int i = 0; i < tabNbCoup.size(); ++i){
+        std::cout << std::endl << tabNbCoup[i] << std::endl;
+        nbCoup = nbCoup + tabNbCoup[i];
+    }
+    return nbCoup;
+}
+
 unsigned short modeAlea () {
     matrice2D matriceJeu;
     position joueur;
@@ -68,7 +77,7 @@ unsigned short modeAlea () {
     return nbCoup;
 }
 
-unsigned short modeFichierCharge (const std::string nomFichier) {
+unsigned short modeFichierCharge (const std::string nomFichier, std::vector <unsigned short> & tabNbCoup) {
 
     matrice2D matriceJeu;
     position joueur, drapeau, posCle, posCeinture;
@@ -78,6 +87,7 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
     int fin = 0;
     char move;
     unsigned short end;
+    unsigned short nbCoup = 0;
     bool jeu;
 
     clearScreen();
@@ -85,7 +95,6 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
     jeu = initJeuFichier(nomFichier, matriceJeu, joueur, drapeau, posPortailDep, posPortailArr, posCle, posGarde, posCeinture);
     clearScreen();
     if (jeu) {
-        unsigned short nbCoup (0);
         afficheMatrice2D(matriceJeu);
         while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
             for (int i =0; i < posGarde.size();++i){
@@ -118,6 +127,7 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
                     break;
                 }
             }
+            tabNbCoup.push_back(nbCoup);
         }
         else {
             while (true) {
@@ -148,8 +158,10 @@ unsigned short modeFichierCharge (const std::string nomFichier) {
     return 0;
 }
 
-unsigned short modeCamp() {
+unsigned short modeChoixNiveau() {
+    std::vector <unsigned short> tabNbCoup;
     while (true) {
+        tabNbCoup.clear();
         unsigned short choice;
 
         clearScreen();
@@ -176,25 +188,83 @@ unsigned short modeCamp() {
 
         choice = getchc() - 48;
         if (choice == 1) {
-            niveau1();
+            niveau1(tabNbCoup);
         }else if (choice == 2) {
-            niveau2();
+            niveau2(tabNbCoup);
         }else if (choice == 3) {
-            niveau3();
+            niveau3(tabNbCoup);
         }else if (choice == 4) {
-            niveau4();
+            niveau4(tabNbCoup);
         }else if (choice == 5) {
-            niveau5();
+            niveau5(tabNbCoup);
         }else if (choice == 6) {
-            niveau6();
+            niveau6(tabNbCoup);
         }else if (choice == 7) {
-            niveau7();
+            niveau7(tabNbCoup);
         }else if (choice == 8) {
-            niveau8();
+            niveau8(tabNbCoup);
         }else if (choice == 9) {
-            niveau9();
+            niveau9(tabNbCoup);
         }else if (choice == 0) {
             break;
+        }
+    }
+    return 0;
+}
+
+unsigned short modeCamp() {
+    std::vector <unsigned short> tabNbCoup;
+    int compteur = 1;
+    unsigned short choice, nbCoup;
+
+    while (true) {
+        clearScreen();
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kBleu);
+        std::cout << "Mode Campagne" << std::endl;
+        couleur(kMagenta);
+        std::cout << "---------------------------" << std::endl;
+        couleur(kReset);
+        std::cout << "appuyer sur une touche pour entrer dans le monde 1" << std::endl;
+        couleur(kRouge);
+        std::cout << "0 -> Quitter le mode CAMPAGNE" << std::endl;
+        couleur(kReset);
+
+        choice = getchc() - 48;
+        break;
+    }
+
+    if (choice != 0) {
+        while (compteur != 10) {
+            if (compteur == 1) niveau1(tabNbCoup);
+            else if (compteur == 2) niveau2(tabNbCoup);
+            else if (compteur == 3) niveau3(tabNbCoup);
+            else if (compteur == 4) niveau4(tabNbCoup);
+            else if (compteur == 5) niveau5(tabNbCoup);
+            else if (compteur == 6) niveau6(tabNbCoup);
+            else if (compteur == 7) niveau7(tabNbCoup);
+            else if (compteur == 8) niveau8(tabNbCoup);
+            else if (compteur == 9) niveau9(tabNbCoup);
+            nbCoup = foncNbCoup(tabNbCoup);
+            clearScreen();
+            couleur(kMagenta);
+            std::cout << "---------------------------" << std::endl;
+            couleur(kBleu);
+            std::cout << "Mode Campagne" << std::endl;
+            couleur(kMagenta);
+            std::cout << "---------------------------" << std::endl;
+            couleur(kReset);
+            std::cout << "total de coup : " << nbCoup << std::endl << std::endl;
+            if (compteur < 9) {
+                std::cout << "Appuyer sur une touche pour entrer dans le monde " << compteur+1 << std::endl;
+            }
+            couleur(kRouge);
+            std::cout << "0 -> Quitter le mode CAMPAGNE" << std::endl;
+            couleur(kReset);
+            choice = getchc() - 48;
+            if (choice == 0) break;
+            compteur ++;
         }
     }
     return 0;

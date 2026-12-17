@@ -1,6 +1,14 @@
 <-- MODE 2 JOUEURS -->
+Deux joueurs dans une map,
+Le joueur X attrape le drapeau O,
+Le joueur G attrape le joueur X,
+Les contrôles du G sont :
+I - vers le haut
+J - vers la gauche
+L - vers la droite
+K - vers le bas
 
 Naviguez avec les chiffres
-Quittez avec 7
+Quittez avec 0
 
-Page 6/6
+Page 6/7

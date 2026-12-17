@@ -1,6 +1,8 @@
 <-- MODE CAMPAGNE -->
+C'est l'histoire principale du jeu finissez là et vous serez dans le classement !!!
+ce sont les mêmes regles que les rêges générales.
 
 Naviguez avec les chiffres
-Quittez avec 7
+Quittez avec 0
 
-Page 4/6
+Page 4/7

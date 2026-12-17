@@ -1,6 +1,15 @@
 <-- MODE CHARGEMENT DE FICHIER -->
+Entrez le nom d'un fichier et elle sera votre map
+Amusez-vous à mettre autant de mobs ou de portes que vous voulez !!!
+ATTENTION : le fichier doit être en .yaml
 
 Naviguez avec les chiffres
 Quittez avec 7
 
 Page 5/6
+<-- MODE CHARGEMENT DE FICHIER -->
+
+Naviguez avec les chiffres
+Quittez avec 7
+
+Page 5/7

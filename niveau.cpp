@@ -2,38 +2,38 @@
 #include "modejeu.h"
 #include "type.h"
 
-void niveau1() {
-    modeFichierCharge("../../modeCampagneMap/niveau1.yaml");
+void niveau1(std::vector <unsigned short> & tabNbCoup) {
+    modeFichierCharge("../../modeCampagneMap/niveau1.yaml", tabNbCoup);
 }
 
-void niveau2() {
-    modeFichierCharge("../../modeCampagneMap/niveau2.yaml");
+void niveau2(std::vector <unsigned short> & tabNbCoup) {
+    modeFichierCharge("../../modeCampagneMap/niveau2.yaml", tabNbCoup);
 }
 
-void niveau3() {
-    modeFichierCharge("../../modeCampagneMap/niveau3.yaml");
+void niveau3(std::vector <unsigned short> & tabNbCoup) {
+    modeFichierCharge("../../modeCampagneMap/niveau3.yaml", tabNbCoup);
 }
 
-void niveau4() {
-    modeFichierCharge("../../modeCampagneMap/niveau4.yaml");
+void niveau4(std::vector <unsigned short> & tabNbCoup) {
+    modeFichierCharge("../../modeCampagneMap/niveau4.yaml", tabNbCoup);
 }
 
-void niveau5() {
-    modeFichierCharge("../../modeCampagneMap/niveau5.yaml");
+void niveau5(std::vector <unsigned short> & tabNbCoup) {
+    modeFichierCharge("../../modeCampagneMap/niveau5.yaml", tabNbCoup);
 }
 
-void niveau6() {
-
-}
-
-void niveau7() {
+void niveau6(std::vector <unsigned short> & tabNnbCoup) {
 
 }
 
-void niveau8() {
+void niveau7(std::vector <unsigned short> & tabNnbCoup) {
 
 }
 
-void niveau9() {
+void niveau8(std::vector <unsigned short> & tabNnbCoup) {
+
+}
+
+void niveau9(std::vector <unsigned short> & tabNnbCoup) {
 
 }
