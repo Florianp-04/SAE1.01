@@ -9,6 +9,6 @@ L - vers la droite
 K - vers le bas
 
 Naviguez avec les chiffres
-Quittez avec 7
+Quittez avec 0
 
-Page 6/6
+Page 6/7
