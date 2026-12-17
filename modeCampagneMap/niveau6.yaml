@@ -1,0 +1,61 @@
+nbLignes: 25
+nbColonnes: 25
+joueur:
+  ordonnee: 22
+  abscisse: 4
+drapeau:
+  ordonnee: 1
+  abscisse: 22
+portailDep:
+  ordonnee: 19
+  abscisse: 3
+portailArr:
+  ordonnee: 9
+  abscisse: 16
+cle:
+  ordonnee: 0
+  abscisse: 0
+garde:
+  ordonnee: 3
+  abscisse: 13
+garde:
+  ordonnee: 12
+  abscisse: 3
+garde:
+  ordonnee: 12
+  abscisse: 23
+garde:
+  ordonnee: 17
+  abscisse: 14
+garde:
+  ordonnee: 22
+  abscisse: 22
+ceinture:
+  ordonnee: 0
+  abscisse: 0
+grille:
+  #########################
+  #      #           #    #
+  #      #           #    #
+  #     ###         ###   #
+  #      #       #   #    #
+  #      #       #   #    #
+  #      #  ###      #    #
+  #   #######     ####### #
+  #      #    #      #    #
+  #      #    #      # ####
+  #           #           #
+  #      #     #          #
+  #     ###    #     #    #
+  #      #    ###  #####  #
+  #            #     #    #
+  #  #    #    #        ###
+  #  #    #          #    #
+  #  #  #####        #    #
+  # ###   #        #####  #
+  #       #          #    #
+  #        #         #    #
+  #        #    #         #
+  #        #   ###        #
+  #             #         #
+  #########################
