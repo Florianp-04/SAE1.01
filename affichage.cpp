@@ -98,8 +98,10 @@ bool tableauDesScores() {
     while (true) {
         getline(ifs, ligne);
         if (ifs.eof()) break;
-        clef.push_back(ligne.substr(0, ligne.find(':')));
-        val.push_back(std::stoi(ligne.substr(ligne.find(':')+1)));
+        if (ligne != ""){
+            clef.push_back(ligne.substr(0, ligne.find(':')));
+            val.push_back(std::stoi(ligne.substr(ligne.find(':')+1)));
+        }
     }
     for (int i = 0; i < val.size() - 1; ++i) {
         int Min = i;
@@ -121,10 +123,15 @@ bool tableauDesScores() {
             clef[Min] = echan;
         }
     }
+    std::string Maj;
     int i = 0;
     while (i<clef.size() && i < 10) {
-        std::cout << i+1 << " : " << clef[i] << "  \t -----> " << val[i] << " coups" << std::endl << std::endl;
+        for (int j =0; j<clef[i].size(); ++j) {
+            Maj += toupper(clef[i][j]);
+        }
+        std::cout << i+1 << " : " << val[i] << " coups" << "\t-----> " << Maj <<  std::endl << std::endl;
         ++i;
+        Maj = "";
     }
     return true;
 }
