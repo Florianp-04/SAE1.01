@@ -88,6 +88,8 @@ void menuRegle() {
             page("../../regle/reglep5.txt");
         }else if ( choice == 6) {
             page("../../regle/reglep6.txt");
+        }else if ( choice == 7) {
+            page("../../regle/reglep7.txt");
         }else if ( choice == 0) {
             break;
         }
