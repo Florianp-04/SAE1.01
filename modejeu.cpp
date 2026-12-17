@@ -272,6 +272,7 @@ unsigned short modeCamp() {
                 std::cin >> nom;
                 ofs << nom << ':' << nbCoup << std::endl;
                 clearScreen();
+                couleur(kMagenta);
                 std::cout << "---------------------------" << std::endl;
                 couleur(kBleu);
                 std::cout << "CLASSEMENT JOUEURS" << std::endl;
