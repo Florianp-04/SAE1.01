@@ -10,4 +10,4 @@ Des # (mur) sont présents, ils ne peuvent pas être traversés.
 Naviguez avec les chiffres
 Quittez avec 0
 
-Page 2/6
+Page 2/7
