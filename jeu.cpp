@@ -230,6 +230,7 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & d
 {
     for (int i=0; i<posGardes.size(); i++){
         unsigned deplacementMob = 0;
+        int aleatoire;
         while (deplacementMob<1) {
             if (direction == 0)
             {
@@ -239,6 +240,13 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & d
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
                     posGardes[i].ordonnee -= 1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
+                    randint(0, 10000, aleatoire);
+                    if (aleatoire%7==0) {
+                        while (direction == 0) {
+                            randint(0, 3, direction);
+                        }
+                        aleatoire=0;
+                    }
                 }
 
                 else {
@@ -253,6 +261,13 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & d
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
                     posGardes[i].ordonnee += 1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
+                    randint(0, 10000, aleatoire);
+                    if (aleatoire%7==0) {
+                        while (direction == 1) {
+                            randint(0, 3, direction);
+                        }
+                        aleatoire=0;
+                    }
                 }
                 else {
                     randint(0, 3, direction);
@@ -266,6 +281,12 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & d
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
                     posGardes[i].abscisse -= 1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
+                    if (aleatoire%7==0) {
+                        while (direction == 1) {
+                            randint(0, 3, direction);
+                        }
+                        aleatoire=0;
+                    }
                 }
                 else {
                     randint(0, 3, direction);
@@ -279,6 +300,12 @@ void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, int & d
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kVide;
                     posGardes[i].abscisse += 1;
                     mat[posGardes[i].ordonnee][posGardes[i].abscisse] = kGarde;
+                    if (aleatoire%7==0) {
+                        while (direction == 1) {
+                            randint(0, 3, direction);
+                        }
+                        aleatoire=0;
+                    }
                 }
                 else {
                     randint(0, 3, direction);
