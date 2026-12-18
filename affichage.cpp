@@ -2,6 +2,7 @@
 #include <constantes.h>
 #include <affichage.h>
 #include <fstream>
+#include "jeu.h"
 
 
 void clearScreen () {

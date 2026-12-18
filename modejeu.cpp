@@ -11,7 +11,7 @@
 
 unsigned short foncNbCoup (std::vector <unsigned short> tabNbCoup) {
     unsigned short nbCoup = 0;
-    for (int i = 0; i < tabNbCoup.size(); ++i){
+    for (size_t i = 0; i < tabNbCoup.size(); ++i){
         std::cout << std::endl << tabNbCoup[i] << std::endl;
         nbCoup = nbCoup + tabNbCoup[i];
     }
@@ -86,7 +86,7 @@ bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned shor
 
     int fin = 0;
     char move;
-    unsigned short end;
+    //unsigned short end;
     unsigned short nbCoup = 0;
     bool jeu;
 
@@ -95,7 +95,7 @@ bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned shor
     if (jeu) {
         afficheMatrice2D(matriceJeu);
         while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
-            for (int i =0; i < posGarde.size();++i){
+            for (size_t i =0; i < posGarde.size();++i){
                 if (joueur.abscisse==posGarde[i].abscisse && joueur.ordonnee==posGarde[i].ordonnee) fin = 1;
             }
             if (fin == 1) break;
@@ -156,6 +156,7 @@ bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned shor
         modeAlea();
         return true;
     }
+    return false;
 }
 
 unsigned short modeChoixNiveau() {
