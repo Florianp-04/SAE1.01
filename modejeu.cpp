@@ -8,6 +8,7 @@
 #include "labyrinthe.h"
 #include "niveau.h"
 #include <fstream>
+#include "constantes.h"
 
 unsigned short foncNbCoup (std::vector <unsigned short> tabNbCoup) {
     unsigned short nbCoup = 0;
@@ -162,7 +163,6 @@ bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned shor
         modeAlea();
         return true;
     }
-    return false;
 }
 
 unsigned short modeChoixNiveau() {

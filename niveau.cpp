@@ -1,6 +1,5 @@
 #include "niveau.h"
 #include "modejeu.h"
-#include "type.h"
 
 bool niveau1(std::vector <unsigned short> & tabNbCoup) {
     int niveau = 1;

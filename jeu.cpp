@@ -6,6 +6,7 @@
 #include "labyrinthe.h"
 #include <cstdlib>
 #include <ctime>
+#include "constantes.h"
 
 void randint(const int & min, const int & max, int & res)
 {

@@ -1,11 +1,12 @@
 #include <iostream>
 #include <menu.h>
-#include <jeu.h>
+#include "jeu.h"
 #include <termios.h>
 #include <unistd.h>
-#include <affichage.h>
-#include <modejeu.h>
-#include <regle.h>
+#include "affichage.h"
+#include "modejeu.h"
+#include "regle.h"
+#include "constantes.h"
 
 char getchc() {
     unsigned buf = 0;
@@ -26,6 +27,7 @@ void menuJouer() {
     while (true) {
         unsigned short choice;
         std::vector <unsigned short> tabNbCoup;
+        int niveau {1};
 
         clearScreen();
         couleur(kMagenta);
@@ -52,7 +54,7 @@ void menuJouer() {
         }else if (choice == 2){
             modeCamp();
         }else if (choice == 3) {
-            modeFichierCharge("../../modeChargementFichier/map.yaml", tabNbCoup);
+            modeFichierCharge("../../modeChargementFichier/map.yaml", tabNbCoup, niveau);
         }else if (choice == 4) {
             mode2Joueurs("../../mode2JoueursMap/map.yaml");
         }else if (choice == 5) {
