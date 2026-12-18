@@ -221,7 +221,7 @@ unsigned short modeChoixNiveau() {
 unsigned short modeCamp() {
     bool vie = true;
     std::vector <unsigned short> tabNbCoup;
-    int compteur = 1;
+    int compteur = 0;
     unsigned short choice, nbCoup = 0;
     std::ofstream ofs;
     std::string nom;
@@ -234,8 +234,39 @@ unsigned short modeCamp() {
         couleur(kMagenta);
         std::cout << "---------------------------" << std::endl;
         couleur(kJaune);
-        std::cout << "Nombre total de coup : " << nbCoup << std::endl << std::endl;
+        if (compteur !=0) std::cout << "Nombre total de coup : " << nbCoup << std::endl << std::endl;
         couleur(kReset);
+        if (compteur == 0){
+            couleur(kBleu);
+            std::cout<< "=============================================================================================" << std::endl;
+            std::cout<< "FLORIAN LE CHENAPAN" << std::endl;
+            std::cout<< "=============================================================================================" << std::endl;
+            couleur(kReset);
+            std::cout<< "Moi Florian, grand procrastinateur dormais paisiblement dans mon lit en pensant a tout le temps que je pouvais gaspiller a rien faire. "<< std::endl;
+            std::cout<< "C'est a ce moment là que je me suis rendu compte d'une terrible nouvelle : " << std::endl;
+            std::cout<<std::endl;
+            couleur(kRouge);
+            std::cout<< "LE CONTROLE DE C++ N'EST QUE DANS 8 JOURS !" << std::endl;
+            couleur(kReset);
+            std::cout<<std::endl;
+            std::cout<< "Je n'avais pas encore revise et je n'avais aucune envie de le faire."<< std::endl;
+            std::cout<< "C'est la qu'une brillante idée me vint à l'esprit"<< std::endl;
+            std::cout << "Et si au lieu de réviser normalement ,"<< std::endl;
+            std::cout<<std::endl;
+            couleur(kRouge);
+            std::cout << "je m'infiltrer dans l'IUT POUR Y VOLER LE SUJET ?!!"<< std::endl;
+            couleur(kReset);
+            std::cout<<std::endl;
+            std::cout <<"J'étais très fière de mon idée de génie."<< std::endl;
+            std::cout <<"J'avais beau avoir entendue des rumeures comem quoi l'IUT se tranformer en labyrinthe imprenable a la tombée de la nuit, je décide quand même de prendre ce rique"<< std::endl;
+            std::cout<<std::endl;
+            couleur(kRouge);
+            std::cout <<"Tout ça pour la noble cause de la : FLEMME DE RÉVISER"<< std::endl;
+            couleur(kReset);
+            std::cout<<std::endl;
+            std::cout << "Mais d'abord il faut que je m'entraîne dans des endroits plus accessible et que je trouve de l équipement pour mieux s'infiltrer" << std::endl;
+        }
+
         if (compteur == 1) {
             std::cout << "J'AI BESOINS DE M'ENTRAINER" << std::endl;
             std::cout << "Pour m'entrainer j'ai descider d'aller voler" << std::endl;
