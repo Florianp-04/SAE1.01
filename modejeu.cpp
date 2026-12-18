@@ -242,41 +242,41 @@ unsigned short modeCamp() {
             std::cout<< "FLORIAN LE CHENAPAN" << std::endl;
             std::cout<< "=============================================================================================" << std::endl;
             couleur(kReset);
-            std::cout<< "Moi Florian, grand procrastinateur dormais paisiblement dans mon lit en pensant a tout le temps que je pouvais gaspiller a rien faire. "<< std::endl;
-            std::cout<< "C'est a ce moment là que je me suis rendu compte d'une terrible nouvelle : " << std::endl;
+            std::cout<< "Moi Florian, grand procrastinateur dormais paisiblement dans mon lit en pensant à tout le temps que je pouvais gaspiller à rien faire. "<< std::endl;
+            std::cout<< "C'est à ce moment-là que je me suis rendu compte d'une terrible nouvelle : " << std::endl;
             std::cout<<std::endl;
             couleur(kRouge);
             std::cout<< "LE CONTROLE DE C++ N'EST QUE DANS 8 JOURS !" << std::endl;
             couleur(kReset);
             std::cout<<std::endl;
-            std::cout<< "Je n'avais pas encore revise et je n'avais aucune envie de le faire."<< std::endl;
-            std::cout<< "C'est la qu'une brillante idée me vint à l'esprit"<< std::endl;
-            std::cout << "Et si au lieu de réviser normalement ,"<< std::endl;
+            std::cout<< "Je n'avais pas encore révisé et je n'avais aucune envie de le faire."<< std::endl;
+            std::cout<< "C'est là qu'une brillante idée me vint à l'esprit"<< std::endl;
+            std::cout << "Et si au lieu de réviser normalement,"<< std::endl;
             std::cout<<std::endl;
             couleur(kRouge);
-            std::cout << "je m'infiltrer dans l'IUT POUR Y VOLER LE SUJET ?!!"<< std::endl;
+            std::cout << "je m'infiltrais dans l'IUT pour y voler LE SUJET ?!!"<< std::endl;
             couleur(kReset);
             std::cout<<std::endl;
-            std::cout <<"J'étais très fière de mon idée de génie."<< std::endl;
-            std::cout <<"J'avais beau avoir entendue des rumeures comem quoi l'IUT se tranformer en labyrinthe imprenable a la tombée de la nuit, je décide quand même de prendre ce rique"<< std::endl;
+            std::cout <<"J'étais très fier de mon idée de génie."<< std::endl;
+            std::cout <<"J'avais beau avoir entendu des rumeurs comme quoi l'IUT se transforme en labyrinthe imprenable à la tombée de la nuit, je décide quand même de prendre ce risque"<< std::endl;
             std::cout<<std::endl;
             couleur(kRouge);
-            std::cout <<"Tout ça pour la noble cause de la : FLEMME DE RÉVISER"<< std::endl;
+            std::cout <<"Tout ça pour la noble cause de la FLEMME DE RÉVISER"<< std::endl;
             couleur(kReset);
             std::cout<<std::endl;
-            std::cout << "Mais d'abord il faut que je m'entraîne dans des endroits plus accessible et que je trouve de l équipement pour mieux s'infiltrer" << std::endl;
+            std::cout << "Mais d'abord il faut que je m'entraîne dans des endroits plus accessibles et que je trouve de l'équipement pour mieux m'infiltrer" << std::endl;
         }
 
         if (compteur == 1) {
-            std::cout << "J'AI BESOINS DE M'ENTRAINER" << std::endl;
-            std::cout << "Pour m'entrainer j'ai descider d'aller voler" << std::endl;
-            std::cout << "les clef de voiture chez les voisins." << std::endl;
+            std::cout << "J'AI BESOIN DE M'ENTRAÎNER" << std::endl;
+            std::cout << "Pour m'entraîner, j'ai décidé d'aller voler" << std::endl;
+            std::cout << "les clés de voiture chez les voisins." << std::endl;
             std::cout << "Aide-moi à les voler !!!" << std::endl;
         }
 
         else if (compteur==2) {
             std::cout << "Pour m'introduire dans l'IUT il me faut un déguisement !" << std::endl;
-            std::cout << "Aide-moi à m'introduire dans un magazin de vêtement pour voler une cagoule" << std::endl;
+            std::cout << "Aide-moi à m'introduire dans un magasin de vêtements pour voler une cagoule" << std::endl;
         }
 
         if (compteur < 7) {
