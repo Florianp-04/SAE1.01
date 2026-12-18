@@ -31,6 +31,7 @@ unsigned short modeAlea () {
     unsigned short nbCoup (0);
     char move;
     unsigned short end;
+    int niveau;
 
     clearScreen();
     couleur(kMagenta);
@@ -44,6 +45,11 @@ unsigned short modeAlea () {
     std::cin >> lSize;
     std::cout << "Nombre de colonne : ";
     std::cin >> cSize;
+    std::cout << "Niveau de brouillard (1, 2, 3) : ";
+    std::cin >> niveau;
+    if (niveau <= 1) niveau = 3;
+    else if (niveau >= 3) niveau = 1;
+    else niveau = 2;
 
     initMat (matriceJeu, lSize, cSize, joueur, drapeau);
     clearScreen();
@@ -52,7 +58,7 @@ unsigned short modeAlea () {
     while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
         move = std::tolower(getch());
         if (move == 'b') break;
-        bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup);
+        bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup, niveau);
     }
 
     while (true) {
@@ -78,7 +84,7 @@ unsigned short modeAlea () {
     return nbCoup;
 }
 
-bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned short> & tabNbCoup) {
+bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned short> & tabNbCoup, int & niveau) {
     clearScreen();
     matrice2D matriceJeu;
     position joueur, drapeau, posCle, posCeinture;
@@ -100,7 +106,7 @@ bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned shor
             }
             if (fin == 1) break;
             move = std::tolower(getch());
-            bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup);
+            bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup, niveau);
             if (posGarde[0].ordonnee != 0 && posGarde[0].abscisse != 0) {
                 deplacementMob(matriceJeu,posGarde,direction);
             }
