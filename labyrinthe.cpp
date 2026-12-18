@@ -31,6 +31,7 @@ bool initJeuFichier (const string & nomFichier,
     if (!ifs.is_open()) {
         return false;
     }
+
     while (true) {
         getline(ifs, ligne);
         clef = ligne.substr(0, ligne.find(':'));

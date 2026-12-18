@@ -27,7 +27,7 @@ void niveau6(std::vector <unsigned short> & tabNbCoup) {
 }
 
 void niveau7(std::vector <unsigned short> & tabNbCoup) {
-modeFichierCharge("../../modeCampagneMap/niveau7.yaml", tabNbCoup);
+    modeFichierCharge("../../modeCampagneMap/niveau7.yaml", tabNbCoup);
 }
 
 void niveau8(std::vector <unsigned short> & tabNbCoup) {

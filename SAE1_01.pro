@@ -12,6 +12,7 @@ SOURCES += \
         menu.cpp \
         modejeu.cpp \
         niveau.cpp \
+        parametre.cpp \
         regle.cpp
 
 HEADERS += \
@@ -22,5 +23,6 @@ HEADERS += \
     menu.h \
     modejeu.h \
     niveau.h \
+    parametre.h \
     regle.h \
     type.h

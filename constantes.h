@@ -1,4 +1,7 @@
 #include <vector>
+#include <fstream>
+#include <map>
+#include "parametre.h"
 
 #ifndef CONSTANTES_H
 #define CONSTANTES_H
@@ -16,7 +19,7 @@ const unsigned kJaune   (33);
 const unsigned kBleu    (34);
 const unsigned kMagenta (35);
 const unsigned kCyan    (36);
-const std::vector<size_t> kCouleur {kNoir,kRouge,kVert,kJaune,kBleu,kMagenta,kCyan};
+const std::vector<unsigned> kCouleur {kNoir,kRouge,kVert,kJaune,kBleu,kMagenta,kCyan};
 
 // Mouvement
 const char kHaut ('z');
@@ -39,3 +42,5 @@ const char kPortail = 'P';
 const char kCle = 'C';
 const char kGarde = 'G';
 const char kCeinture = 'F';
+
+const std::map<std::string, char> parametre = fonctionParametre();

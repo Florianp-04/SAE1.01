@@ -40,6 +40,11 @@ void afficheMatrice2D (const matrice2D & mat) {
                 couleur(kCyan);
                 std::cout << mat[y][x];
                 couleur(kReset);
+            }else if (mat[y][x] == kGarde) {
+                std::cout << '|';
+                couleur(kJaune);
+                std::cout << mat[y][x];
+                couleur(kReset);
             }else {
                 std::cout << '|' << mat[y][x];
             }
@@ -104,8 +109,7 @@ void afficheMatrice2DJour (const matrice2D & mat) {
                 std::cout << mat[y][x];
                 couleur(kReset);
             }else if (mat[y][x] == kMur) {
-                couleur(kMagenta);
-                couleur(kMagenta);
+                couleur(kReset);
                 std::cout << mat[y][x];
                 couleur(kReset);
             }else if (mat[y][x] == kGarde) {
