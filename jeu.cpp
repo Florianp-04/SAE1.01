@@ -28,7 +28,7 @@ char getch() {
     return buf;
 }
 
-void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector <position> & posPortailDep, std::vector <position> & posPortailArr, unsigned short & nbCoup) {
+void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector <position> & posPortailDep, std::vector <position> & posPortailArr, unsigned short & nbCoup, int & niveau) {
     //deplacement = getch();
     if (deplacement == kHaut && pos.ordonnee > 0 && mat[pos.ordonnee-1][pos.abscisse] != kMur) {
         if (mat[pos.ordonnee-1][pos.abscisse] == kVide || mat[pos.ordonnee-1][pos.abscisse] == kSymboleArrivee) {
@@ -140,7 +140,24 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
 
     }
     clearScreen();
-    afficheMatrice2DJour(mat);
+    int vue;
+    if (niveau == 1 || niveau == 2) {
+        afficheMatrice2D(mat);
+    }
+    else if (niveau == 3 || niveau == 4 || niveau == 5) {
+        vue = 5;
+        afficheMatrice2DJour(mat, vue);
+    }
+    else if (niveau == 6 || niveau == 7 || niveau == 8) {
+        vue = 3;
+        afficheMatrice2DJour(mat, vue);
+    }
+    else if (9) {
+        vue = 1;
+        afficheMatrice2DJour(mat, vue);
+    }
+
+
 }
 
 void bougeJeton2Joueurs (matrice2D & mat, char deplacement, position & posP1, position & posP2, unsigned short & nbCoup) {

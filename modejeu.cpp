@@ -31,6 +31,7 @@ unsigned short modeAlea () {
     unsigned short nbCoup (0);
     char move;
     unsigned short end;
+    int niveau;
 
     clearScreen();
     couleur(kMagenta);
@@ -44,6 +45,11 @@ unsigned short modeAlea () {
     std::cin >> lSize;
     std::cout << "Nombre de colonne : ";
     std::cin >> cSize;
+    std::cout << "Niveau de brouillard (1, 2, 3) : ";
+    std::cin >> niveau;
+    if (niveau <= 1) niveau = 3;
+    else if (niveau >= 3) niveau = 1;
+    else niveau = 2;
 
     initMat (matriceJeu, lSize, cSize, joueur, drapeau);
     clearScreen();
@@ -52,7 +58,7 @@ unsigned short modeAlea () {
     while (joueur.abscisse != drapeau.abscisse || joueur.ordonnee != drapeau.ordonnee) {
         move = std::tolower(getch());
         if (move == 'b') break;
-        bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup);
+        bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup, niveau);
     }
 
     while (true) {
@@ -78,7 +84,7 @@ unsigned short modeAlea () {
     return nbCoup;
 }
 
-bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned short> & tabNbCoup) {
+bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned short> & tabNbCoup, int & niveau) {
     clearScreen();
     matrice2D matriceJeu;
     position joueur, drapeau, posCle, posCeinture;
@@ -100,7 +106,7 @@ bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned shor
             }
             if (fin == 1) break;
             move = std::tolower(getch());
-            bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup);
+            bougeJeton(matriceJeu, move, joueur, posPortailDep, posPortailArr, nbCoup, niveau);
             if (posGarde[0].ordonnee != 0 && posGarde[0].abscisse != 0) {
                 deplacementMob(matriceJeu,posGarde,direction);
             }
@@ -216,7 +222,7 @@ unsigned short modeChoixNiveau() {
 unsigned short modeCamp() {
     bool vie = true;
     std::vector <unsigned short> tabNbCoup;
-    int compteur = 1;
+    int compteur = 0;
     unsigned short choice, nbCoup = 0;
     std::ofstream ofs;
     std::string nom;
@@ -229,18 +235,49 @@ unsigned short modeCamp() {
         couleur(kMagenta);
         std::cout << "---------------------------" << std::endl;
         couleur(kJaune);
-        std::cout << "Nombre total de coup : " << nbCoup << std::endl << std::endl;
+        if (compteur !=0) std::cout << "Nombre total de coup : " << nbCoup << std::endl << std::endl;
         couleur(kReset);
+        if (compteur == 0){
+            couleur(kBleu);
+            std::cout<< "=============================================================================================" << std::endl;
+            std::cout<< "FLORIAN LE CHENAPAN" << std::endl;
+            std::cout<< "=============================================================================================" << std::endl;
+            couleur(kReset);
+            std::cout<< "Moi Florian, grand procrastinateur dormais paisiblement dans mon lit en pensant à tout le temps que je pouvais gaspiller à rien faire. "<< std::endl;
+            std::cout<< "C'est à ce moment-là que je me suis rendu compte d'une terrible nouvelle : " << std::endl;
+            std::cout<<std::endl;
+            couleur(kRouge);
+            std::cout<< "LE CONTROLE DE C++ N'EST QUE DANS 8 JOURS !" << std::endl;
+            couleur(kReset);
+            std::cout<<std::endl;
+            std::cout<< "Je n'avais pas encore révisé et je n'avais aucune envie de le faire."<< std::endl;
+            std::cout<< "C'est là qu'une brillante idée me vint à l'esprit"<< std::endl;
+            std::cout << "Et si au lieu de réviser normalement,"<< std::endl;
+            std::cout<<std::endl;
+            couleur(kRouge);
+            std::cout << "je m'infiltrais dans l'IUT pour y voler LE SUJET ?!!"<< std::endl;
+            couleur(kReset);
+            std::cout<<std::endl;
+            std::cout <<"J'étais très fier de mon idée de génie."<< std::endl;
+            std::cout <<"J'avais beau avoir entendu des rumeurs comme quoi l'IUT se transforme en labyrinthe imprenable à la tombée de la nuit, je décide quand même de prendre ce risque"<< std::endl;
+            std::cout<<std::endl;
+            couleur(kRouge);
+            std::cout <<"Tout ça pour la noble cause de la FLEMME DE RÉVISER"<< std::endl;
+            couleur(kReset);
+            std::cout<<std::endl;
+            std::cout << "Mais d'abord il faut que je m'entraîne dans des endroits plus accessibles et que je trouve de l'équipement pour mieux m'infiltrer" << std::endl;
+        }
+
         if (compteur == 1) {
-            std::cout << "J'AI BESOINS DE M'ENTRAINER" << std::endl;
-            std::cout << "Pour m'entrainer j'ai descider d'aller voler" << std::endl;
-            std::cout << "les clef de voiture chez les voisins." << std::endl;
+            std::cout << "J'AI BESOIN DE M'ENTRAÎNER" << std::endl;
+            std::cout << "Pour m'entraîner, j'ai décidé d'aller voler" << std::endl;
+            std::cout << "les clés de voiture chez les voisins." << std::endl;
             std::cout << "Aide-moi à les voler !!!" << std::endl;
         }
 
         else if (compteur==2) {
             std::cout << "Pour m'introduire dans l'IUT il me faut un déguisement !" << std::endl;
-            std::cout << "Aide-moi à m'introduire dans un magazin de vêtement pour voler une cagoule" << std::endl;
+            std::cout << "Aide-moi à m'introduire dans un magasin de vêtements pour voler une cagoule" << std::endl;
         }
 
         if (compteur < 7) {

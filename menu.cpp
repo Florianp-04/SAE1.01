@@ -137,7 +137,7 @@ void menu() {
         couleur(kRouge);
         std::cout << "0 -> Quitter" << std::endl;
         couleur(kReset);
-        std::cout << parametreInitalisation.at("kHaut") << std::endl;
+        std::cout << parametre.at("kHaut") << std::endl;
 
         choice = getchc() - 48;
 
