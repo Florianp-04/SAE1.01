@@ -52,7 +52,8 @@ void menuJouer() {
         }else if (choice == 2){
             modeCamp();
         }else if (choice == 3) {
-            modeFichierCharge("../../modeChargementFichier/map.yaml", tabNbCoup);
+            int niveau = 1;
+            modeFichierCharge("../../modeChargementFichier/map.yaml", tabNbCoup, niveau);
         }else if (choice == 4) {
             mode2Joueurs("../../mode2JoueursMap/map.yaml");
         }else if (choice == 5) {
