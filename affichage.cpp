@@ -1,8 +1,8 @@
 #include <iostream>
-#include "constantes.h"
-#include "affichage.h"
-#include "type.h"
-#include "jeu.h"
+#include <constantes.h>
+#include <affichage.h>
+#include <fstream>
+
 
 void clearScreen () {
     std::cout << "\033[H\033[2J";
@@ -218,4 +218,54 @@ void afficheMatrice2DNuit (const matrice2D & mat) {
         std::cout << std::endl;
     }
 
+}
+
+bool tableauDesScores() {
+    std::ifstream ifs;
+    std::string ligne;
+    std::vector <std::string> clef;
+    std::vector <int> val;
+    ifs.open("../../save/scores.yaml");
+    if (!ifs.is_open()) {
+        return false;
+    }
+    while (true) {
+        getline(ifs, ligne);
+        if (ifs.eof()) break;
+        if (ligne != ""){
+            clef.push_back(ligne.substr(0, ligne.find(':')));
+            val.push_back(std::stoi(ligne.substr(ligne.find(':')+1)));
+        }
+    }
+    for (int i = 0; i < val.size() - 1; ++i) {
+        int Min = i;
+
+        for (int j = i + 1; j < val.size(); ++j) {
+            if (val[j] < val[Min]) {
+                Min = j;
+            }
+        }
+        if (Min != i) {
+            int echange;
+            std::string echan;
+            echange = val[i];
+            val[i] = val[Min];
+            val[Min] = echange;
+
+            echan = clef[i];
+            clef[i] = clef[Min];
+            clef[Min] = echan;
+        }
+    }
+    std::string Maj;
+    int i = 0;
+    while (i<clef.size() && i < 10) {
+        for (int j =0; j<clef[i].size(); ++j) {
+            Maj += toupper(clef[i][j]);
+        }
+        std::cout << i+1 << " : " << val[i] << " coups" << "\t-----> " << Maj <<  std::endl << std::endl;
+        ++i;
+        Maj = "";
+    }
+    return true;
 }

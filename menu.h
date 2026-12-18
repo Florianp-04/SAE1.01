@@ -3,6 +3,7 @@
 
 void menuJouer();
 void menuRegle();
+void menuClassment();
 char getchc();
 void menu();
 
