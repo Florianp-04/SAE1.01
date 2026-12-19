@@ -99,7 +99,7 @@ bool initJeuFichier (const string & nomFichier,
         else if (clef == "grille") break;
     }
     mat.resize(nbligne);
-    for (unsigned i=0; i < nbligne; ++i) {
+    for (char i=0; i < nbligne; ++i) {
         getline(ifs, ligne);
         ligne = ligne.substr(2);
         unsigned j = 0;
@@ -111,7 +111,7 @@ bool initJeuFichier (const string & nomFichier,
         }
     }
 
-    for (int i=0; i<posPortailDep.size(); ++i) {
+    for (unsigned i=0; i<posPortailDep.size(); ++i) {
         if (posPortailDep[i].abscisse != 0 && posPortailDep[i].ordonnee != 0) mat[posPortailDep[i].ordonnee][posPortailDep[i].abscisse] = kPortail;
 
         if (posPortailArr[i].abscisse != 0 && posPortailArr[i].ordonnee != 0) mat[posPortailArr[i].ordonnee][posPortailArr[i].abscisse] = kPortail;
@@ -119,7 +119,7 @@ bool initJeuFichier (const string & nomFichier,
 
     if (posCle.abscisse != 0 && posCle.ordonnee != 0) mat[posCle.ordonnee][posCle.abscisse] = kCle;
 
-    for (int i=0; i<posGarde.size(); ++i) {
+    for (unsigned i=0; i<posGarde.size(); ++i) {
         if (posGarde[i].abscisse != 0 && posGarde[i].ordonnee != 0) mat[posGarde[i].ordonnee][posGarde[i].abscisse] = kGarde;
     }
 
@@ -189,7 +189,7 @@ bool initJeuFichier2Joueurs (const string & nomFichier, matrice2D & mat, positio
     clef = ligne.substr(0, ligne.find(':'));
     mat.resize(nbligne);
     if (clef == "grille") {
-        for (unsigned i=0; i < nbligne; ++i) {
+        for (char i=0; i < nbligne; ++i) {
             getline(ifs, ligne);
             ligne = ligne.substr(2);
             unsigned j = 0;

@@ -27,7 +27,7 @@ void menuJouer() {
     while (true) {
         unsigned short choice;
         std::vector <unsigned short> tabNbCoup;
-        int niveau {1};
+        unsigned niveau {1};
 
         clearScreen();
         couleur(kMagenta);
@@ -139,7 +139,6 @@ void menu() {
         couleur(kRouge);
         std::cout << "0 -> Quitter" << std::endl;
         couleur(kReset);
-        std::cout << parametre.at("kHaut") << std::endl;
 
         choice = getchc() - 48;
 

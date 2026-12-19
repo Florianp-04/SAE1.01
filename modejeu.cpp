@@ -32,7 +32,7 @@ unsigned short modeAlea () {
     unsigned short nbCoup (0);
     char move;
     unsigned short end;
-    int niveau;
+    unsigned niveau;
 
     clearScreen();
     couleur(kMagenta);
@@ -85,7 +85,7 @@ unsigned short modeAlea () {
     return nbCoup;
 }
 
-bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned short> & tabNbCoup, int & niveau) {
+bool modeFichierCharge (const std::string nomFichier, std::vector <unsigned short> & tabNbCoup, unsigned & niveau) {
     clearScreen();
     matrice2D matriceJeu;
     position joueur, drapeau, posCle, posCeinture;

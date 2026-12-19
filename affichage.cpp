@@ -58,7 +58,7 @@ void afficheMatrice2D (const matrice2D & mat) {
     std::cout << std::endl;
 }
 
-void afficheMatrice2DJour (const matrice2D & mat, int & vision) {
+void afficheMatrice2DJour (const matrice2D & mat, unsigned & vision) {
     position posJoueur;
     position posJoueurDeb;
     position posJoueurFin;
@@ -153,16 +153,16 @@ bool tableauDesScores() {
             val.push_back(std::stoi(ligne.substr(ligne.find(':')+1)));
         }
     }
-    for (int i = 0; i < val.size() - 1; ++i) {
-        int Min = i;
+    for (unsigned i = 0; i < val.size() - 1; ++i) {
+        unsigned Min = i;
 
-        for (int j = i + 1; j < val.size(); ++j) {
+        for (unsigned j = i + 1; j < val.size(); ++j) {
             if (val[j] < val[Min]) {
                 Min = j;
             }
         }
         if (Min != i) {
-            int echange;
+            unsigned echange;
             std::string echan;
             echange = val[i];
             val[i] = val[Min];
@@ -174,9 +174,9 @@ bool tableauDesScores() {
         }
     }
     std::string Maj;
-    int i = 0;
+    unsigned i = 0;
     while (i<clef.size() && i < 10) {
-        for (int j =0; j<clef[i].size(); ++j) {
+        for (unsigned j =0; j<clef[i].size(); ++j) {
             Maj += toupper(clef[i][j]);
         }
         std::cout << i+1 << " : " << val[i] << " coups" << "\t-----> " << Maj <<  std::endl << std::endl;

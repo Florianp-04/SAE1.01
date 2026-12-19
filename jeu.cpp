@@ -1,4 +1,3 @@
-#include <iostream>
 #include "jeu.h"
 #include "affichage.h"
 #include "termios.h"
@@ -29,9 +28,9 @@ char getch() {
     return buf;
 }
 
-void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector <position> & posPortailDep, std::vector <position> & posPortailArr, unsigned short & nbCoup, int & niveau) {
+void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector <position> & posPortailDep, std::vector <position> & posPortailArr, unsigned short & nbCoup, unsigned & niveau) {
     //deplacement = getch();
-    if (deplacement == kHaut && pos.ordonnee > 0 && mat[pos.ordonnee-1][pos.abscisse] != kMur) {
+    if (deplacement == parametre.at("kHaut") && pos.ordonnee > 0 && mat[pos.ordonnee-1][pos.abscisse] != kMur) {
         if (mat[pos.ordonnee-1][pos.abscisse] == kVide || mat[pos.ordonnee-1][pos.abscisse] == kSymboleArrivee) {
             pos.ordonnee--;
             mat[pos.ordonnee+1][pos.abscisse] = kVide;
@@ -39,7 +38,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
             nbCoup++;
         }
         else {
-            for (int i=0; i<posPortailDep.size(); ++i){
+            for (size_t i=0; i<posPortailDep.size(); ++i){
                 if (pos.ordonnee-1 == posPortailDep[i].ordonnee && pos.abscisse == posPortailDep[i].abscisse) {
                     mat[pos.ordonnee][pos.abscisse] = kVide;
                     mat[posPortailArr[i].ordonnee-1][posPortailArr[i].abscisse] = kSymboleJoueur1;
@@ -59,7 +58,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
 
     }
 
-    else if (deplacement == kBas && pos.ordonnee < mat.size()-1 && mat[pos.ordonnee+1][pos.abscisse] != kMur) {
+    else if (deplacement == parametre.at("kBas") && pos.ordonnee < mat.size()-1 && mat[pos.ordonnee+1][pos.abscisse] != kMur) {
         if (mat[pos.ordonnee+1][pos.abscisse] == kVide || mat[pos.ordonnee+1][pos.abscisse] == kSymboleArrivee){
             pos.ordonnee++;
             mat[pos.ordonnee-1][pos.abscisse] = kVide;
@@ -67,7 +66,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
             nbCoup++;
         }
         else {
-            for (int i=0; i<posPortailDep.size(); ++i){
+            for (size_t i=0; i<posPortailDep.size(); ++i){
                 if (pos.ordonnee+1 == posPortailDep[i].ordonnee && pos.abscisse == posPortailDep[i].abscisse) {
                     mat[pos.ordonnee][pos.abscisse] = kVide;
                     mat[posPortailArr[i].ordonnee+1][posPortailArr[i].abscisse] = kSymboleJoueur1;
@@ -86,7 +85,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
         }
     }
 
-    else if (deplacement == kGauche && pos.abscisse > 0 && mat[pos.ordonnee][pos.abscisse-1] != kMur) {
+    else if (deplacement == parametre.at("kGauche") && pos.abscisse > 0 && mat[pos.ordonnee][pos.abscisse-1] != kMur) {
         if (mat[pos.ordonnee][pos.abscisse-1] == kVide || mat[pos.ordonnee][pos.abscisse-1] == kSymboleArrivee) {
             pos.abscisse--;
             mat[pos.ordonnee][pos.abscisse+1] = kVide;
@@ -94,7 +93,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
             nbCoup++;
         }
         else {
-            for (int i=0; i<posPortailDep.size(); ++i){
+            for (size_t i=0; i<posPortailDep.size(); ++i){
                 if (pos.ordonnee == posPortailDep[i].ordonnee && pos.abscisse-1 == posPortailDep[i].abscisse) {
                     mat[pos.ordonnee][pos.abscisse] = kVide;
                     mat[posPortailArr[i].ordonnee][posPortailArr[i].abscisse-1] = kSymboleJoueur1;
@@ -113,7 +112,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
         }
     }
 
-    else if (deplacement == kDroite && pos.abscisse < mat[0].size()-1 && mat[pos.ordonnee][pos.abscisse+1] != kMur) {
+    else if (deplacement == parametre.at("kDroite") && pos.abscisse < mat[0].size()-1 && mat[pos.ordonnee][pos.abscisse+1] != kMur) {
         if (mat[pos.ordonnee][pos.abscisse+1] == kVide || mat[pos.ordonnee][pos.abscisse+1] == kSymboleArrivee) {
             pos.abscisse++;
             mat[pos.ordonnee][pos.abscisse-1] = kVide;
@@ -121,7 +120,7 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
             nbCoup++;
         }
         else {
-            for (int i=0; i<posPortailDep.size(); ++i){
+            for (size_t i=0; i<posPortailDep.size(); ++i){
                 if (pos.ordonnee == posPortailDep[i].ordonnee && pos.abscisse+1 == posPortailDep[i].abscisse) {
                     mat[pos.ordonnee][pos.abscisse] = kVide;
                     mat[posPortailArr[i].ordonnee][posPortailArr[i].abscisse+1] = kSymboleJoueur1;
@@ -138,10 +137,9 @@ void bougeJeton (matrice2D & mat, char deplacement, position & pos, std::vector 
                 }
             }
         }
-
     }
     clearScreen();
-    int vue;
+    unsigned vue;
     if (niveau == 1 || niveau == 2) {
         afficheMatrice2D(mat);
     }
@@ -247,7 +245,7 @@ void initMat (matrice2D & mat, unsigned nbligne, unsigned nbColumn,
 void deplacementMob (matrice2D & mat,std::vector <position> & posGardes, std::vector<int> & direction) {
     unsigned deplacementMob = 0;
     int aleatoire = 0 ;
-    for (int i = 0 ; i < posGardes.size() ; ++i){
+    for (size_t i = 0 ; i < posGardes.size() ; ++i){
         while (deplacementMob<1) {
             if (direction[i] == 0) {
                 if ((mat[posGardes[i].ordonnee - 1][posGardes[i].abscisse] == kVide || mat[posGardes[i].ordonnee - 1][posGardes[i].abscisse] == kSymboleJoueur1) && posGardes[i].ordonnee-1 > 0) {
